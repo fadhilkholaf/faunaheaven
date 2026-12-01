@@ -14,14 +14,14 @@ export async function POST(request: NextRequest) {
         if (!user)
             return errorResponse(
                 "UNAUTHORIZED",
-                "Sign in to claim missions.",
+                "Masuk untuk mengklaim misi.",
                 401,
             );
         const parsed = schema.safeParse(await request.json());
         if (!parsed.success)
             return errorResponse(
                 "VALIDATION_ERROR",
-                "Invalid mission request.",
+                "Permintaan misi tidak valid.",
                 400,
             );
         return dataResponse(await claimMission(user.id, parsed.data.missionId));
@@ -36,7 +36,11 @@ export async function POST(request: NextRequest) {
         )
             return errorResponse(
                 error.message,
-                "This mission is not ready to claim.",
+                {
+                    MISSION_NOT_FOUND: "Misi tidak ditemukan.",
+                    MISSION_INCOMPLETE: "Selesaikan target misi terlebih dahulu.",
+                    MISSION_ALREADY_CLAIMED: "Misi ini sudah diklaim hari ini.",
+                }[error.message] ?? "Misi belum dapat diklaim.",
                 409,
             );
         return handleRouteError(error);

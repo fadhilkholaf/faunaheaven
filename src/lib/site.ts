@@ -1,0 +1,50 @@
+// Site-wide identity used by metadata, the manifest, OG images and the sitemap.
+
+export const site = {
+    name: "FaunaHeaven",
+    tagline: "Belajar tentang alam",
+    description:
+        "Belajar mengenal satwa liar Indonesia lewat kursus konservasi singkat, jurnal lapangan, dan kuis berhadiah koin. Kumpulkan kartu FaunaDex lewat EcoKuji.",
+    locale: "id_ID",
+    colors: {
+        forest: "#1f7a5c",
+        coral: "#e87552",
+        paper: "#fffaf4",
+        paperDark: "#0f211b",
+    },
+};
+
+/**
+ * Open Graph fields every page shares. Next.js replaces (does not merge) a
+ * parent's `openGraph` when a page sets its own, so spread this in.
+ */
+export const sharedOpenGraph = {
+    siteName: site.name,
+    locale: site.locale,
+} as const;
+
+/**
+ * Absolute origin of the site, for canonical URLs and social previews.
+ * Set NEXT_PUBLIC_SITE_URL in production (falls back to BETTER_AUTH_URL).
+ */
+export function siteUrl() {
+    const raw =
+        process.env.NEXT_PUBLIC_SITE_URL ??
+        process.env.BETTER_AUTH_URL ??
+        "http://localhost:3000";
+    try {
+        return new URL(raw);
+    } catch {
+        return new URL("http://localhost:3000");
+    }
+}
+
+/** Paw-print glyph (Lucide "paw-print", 24×24 viewBox, stroke-based). */
+export const pawPrint = {
+    circles: [
+        { cx: 11, cy: 4, r: 2 },
+        { cx: 18, cy: 8, r: 2 },
+        { cx: 20, cy: 16, r: 2 },
+    ],
+    path: "M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z",
+};

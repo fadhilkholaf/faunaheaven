@@ -2,6 +2,7 @@ import type { PrismaClient } from "../../generated/prisma/client";
 import { CoinTransactionType, MissionType } from "../../generated/prisma/enums";
 import { quizReward } from "./reward-rules";
 import { incrementMission } from "./gamification";
+import { lockWallet } from "./wallet";
 
 type Db = PrismaClient;
 
@@ -25,6 +26,7 @@ export async function completeModule(
     moduleId: string,
 ) {
     const result = await db.$transaction(async (tx) => {
+        await lockWallet(tx, userId);
         const enrollment = await tx.courseEnrollment.findUnique({
             where: { userId_courseId: { userId, courseId } },
         });
@@ -49,6 +51,7 @@ export async function completeModule(
             where: { userId, courseId },
         });
         const isComplete = completedCount >= courseModule.course.modules.length;
+        let rewardCoins = 0;
         if (isComplete) {
             const existingReward = await tx.courseReward.findUnique({
                 where: { userId_courseId: { userId, courseId } },
@@ -61,10 +64,9 @@ export async function completeModule(
                         coins: courseModule.course.rewardCoins,
                     },
                 });
-                await tx.wallet.upsert({
+                await tx.wallet.update({
                     where: { userId },
-                    create: { userId, coins: reward.coins },
-                    update: { coins: { increment: reward.coins } },
+                    data: { coins: { increment: reward.coins } },
                 });
                 await tx.coinTransaction.create({
                     data: {
@@ -75,6 +77,7 @@ export async function completeModule(
                         description: `Completed ${courseModule.course.title}`,
                     },
                 });
+                rewardCoins = reward.coins;
             }
         }
         return {
@@ -82,7 +85,8 @@ export async function completeModule(
             total: courseModule.course.modules.length,
             isComplete,
             newlyCompleted: !existingProgress,
-            rewardCoins: isComplete ? courseModule.course.rewardCoins : 0,
+            /** Coins awarded by this call (0 if the course was already rewarded). */
+            rewardCoins,
         };
     });
     if (result.newlyCompleted)
@@ -98,6 +102,7 @@ export async function submitQuiz(
     answers: Record<string, number>,
 ) {
     const result = await db.$transaction(async (tx) => {
+        await lockWallet(tx, userId);
         const journal = await tx.journal.findUnique({
             where: { id: journalId },
             include: { questions: true },
@@ -147,10 +152,9 @@ export async function submitQuiz(
                 answers,
             },
         });
-        await tx.wallet.upsert({
+        await tx.wallet.update({
             where: { userId },
-            create: { userId, coins: rewardCoins },
-            update: { coins: { increment: rewardCoins } },
+            data: { coins: { increment: rewardCoins } },
         });
         await tx.coinTransaction.upsert({
             where: {

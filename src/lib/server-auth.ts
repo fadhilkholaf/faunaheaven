@@ -1,10 +1,12 @@
+import { cache } from "react";
 import { headers } from "next/headers";
 import { auth } from "./auth";
 
-export async function getCurrentUser() {
+/** Deduplicated per request, so pages and the nav can both call it freely. */
+export const getCurrentUser = cache(async () => {
     const session = await auth.api.getSession({ headers: await headers() });
     return session?.user ?? null;
-}
+});
 
 export async function requireUser() {
     const user = await getCurrentUser();

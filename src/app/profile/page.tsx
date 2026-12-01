@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "../../lib/prisma";
@@ -6,8 +7,16 @@ import { ProfileForm } from "../../components/profile-form";
 import { DailyReward } from "../../components/daily-reward";
 import { CoinTransactionType } from "../../../generated/prisma/enums";
 import { dailyRewardReference } from "../../lib/gamification";
-import { MainNav } from "../../components/main-nav";
+import { SiteNav } from "../../components/site-nav";
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+    title: "Profil",
+    description:
+        "Profil, saldo koin, dan jalur belajarmu di FaunaHeaven.",
+    alternates: { canonical: "/profile" },
+    robots: { index: false, follow: false },
+};
 
 export default async function ProfilePage() {
     const user = await getCurrentUser();
@@ -32,13 +41,13 @@ export default async function ProfilePage() {
         }),
     ]);
     return (
-        <main className="min-h-screen bg-[#fffaf4] px-6 py-10 text-[#1e2925] lg:px-10">
-            <MainNav userName={user.name} />
-            <section className="mx-auto max-w-5xl">
-                <Link href="/" className="font-bold text-[#1f7a5c]">
+        <main className="min-h-screen bg-paper text-ink">
+            <SiteNav />
+            <section className="mx-auto max-w-5xl px-6 py-10 lg:px-10">
+                <Link href="/" className="font-bold text-forest-fg">
                     ← FaunaHeaven
                 </Link>
-                <div className="mt-16 rounded-[30px] bg-[#1f7a5c] p-8 text-white sm:p-12">
+                <div className="mt-16 rounded-[30px] bg-forest p-8 text-white sm:p-12">
                     <p className="text-sm text-[#c5e1d2]">
                         Profil FaunaHeaven-mu
                     </p>
@@ -63,13 +72,13 @@ export default async function ProfilePage() {
                                 {enrollments.length}
                             </strong>
                             <span className="text-sm text-[#c5e1d2]">
-                                courses
+                                kursus
                             </span>
                         </div>
                     </div>
                 </div>
                 <DailyReward claimed={Boolean(dailyReward)} />
-                <h2 className="mt-12 font-serif text-3xl text-[#18352a]">
+                <h2 className="mt-12 font-serif text-3xl text-ink">
                     Jalur belajarmu
                 </h2>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -78,20 +87,20 @@ export default async function ProfilePage() {
                             <Link
                                 key={course.id}
                                 href={`/learn/${course.id}`}
-                                className="rounded-2xl border border-[#e5ece6] bg-white p-5 font-bold text-[#244337] hover:border-[#9db9aa]"
+                                className="rounded-2xl border border-line bg-surface p-5 font-bold text-ink hover:border-line-strong"
                             >
                                 {course.title}
-                                <span className="mt-2 block text-sm font-normal text-[#708078]">
+                                <span className="mt-2 block text-sm font-normal text-ink-muted">
                                     Lanjut belajar →
                                 </span>
                             </Link>
                         ))
                     ) : (
-                        <p className="text-[#708078]">
+                        <p className="text-ink-muted">
                             Kamu belum mengikuti kursus apa pun.{" "}
                             <Link
                                 href="/#catalog"
-                                className="font-bold text-[#1f7a5c]"
+                                className="font-bold text-forest-fg"
                             >
                                 Jelajahi katalog.
                             </Link>

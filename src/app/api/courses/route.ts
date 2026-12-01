@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
         if (!user)
             return errorResponse(
                 "UNAUTHORIZED",
-                "Please sign in to enroll.",
+                "Masuk untuk mengikuti kursus.",
                 401,
             );
         const parsed = enrollmentSchema.safeParse(await request.json());
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
         if (error instanceof Error && error.message === "COURSE_NOT_FOUND")
             return errorResponse(
                 "COURSE_NOT_FOUND",
-                "That course could not be found.",
+                "Kursus tidak ditemukan.",
                 404,
             );
         return handleRouteError(error);

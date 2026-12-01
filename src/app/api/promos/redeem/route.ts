@@ -15,20 +15,20 @@ export async function POST(request: NextRequest) {
         if (!user)
             return errorResponse(
                 "UNAUTHORIZED",
-                "Sign in to redeem promo codes.",
+                "Masuk untuk menukar kode promo.",
                 401,
             );
         if (!rateLimit(`promo:${user.id}`, 5))
             return errorResponse(
                 "RATE_LIMITED",
-                "Too many promo attempts. Please wait.",
+                "Terlalu banyak percobaan. Tunggu sebentar.",
                 429,
             );
         const parsed = schema.safeParse(await request.json());
         if (!parsed.success)
             return errorResponse(
                 "VALIDATION_ERROR",
-                "Enter a valid promo code.",
+                "Masukkan kode promo yang valid.",
                 400,
             );
         return dataResponse(await redeemPromo(user.id, parsed.data.code));
@@ -43,7 +43,11 @@ export async function POST(request: NextRequest) {
         )
             return errorResponse(
                 error.message,
-                "This promo code cannot be redeemed.",
+                {
+                    PROMO_INVALID: "Kode promo tidak valid atau sudah berakhir.",
+                    PROMO_EXHAUSTED: "Kuota kode promo ini sudah habis.",
+                    PROMO_ALREADY_REDEEMED: "Kamu sudah menukar kode ini.",
+                }[error.message] ?? "Kode promo tidak dapat ditukar.",
                 409,
             );
         return handleRouteError(error);

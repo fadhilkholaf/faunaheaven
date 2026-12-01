@@ -1,27 +1,42 @@
 "use client";
-import { useEffect, useState } from "react";
+
+import { useSyncExternalStore } from "react";
+import { Moon, Sun } from "lucide-react";
+
+const STORAGE_KEY = "faunaheaven-theme";
+
+// The theme lives on <html class="dark">, set before paint by the script in
+// the root layout. This store just mirrors that class.
+function subscribe(onChange: () => void) {
+    const observer = new MutationObserver(onChange);
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
+}
+const isDark = () => document.documentElement.classList.contains("dark");
+
 export function ThemeToggle() {
-    const [dark, setDark] = useState(false);
-    useEffect(() => {
-        const saved = localStorage.getItem("faunaheaven-theme");
-        const value = saved === "dark";
-        queueMicrotask(() => setDark(value));
-        document.documentElement.classList.toggle("dark", value);
-    }, []);
+    const dark = useSyncExternalStore(subscribe, isDark, () => false);
     function toggle() {
         const next = !dark;
-        setDark(next);
         document.documentElement.classList.toggle("dark", next);
-        localStorage.setItem("faunaheaven-theme", next ? "dark" : "light");
+        try {
+            localStorage.setItem(STORAGE_KEY, next ? "dark" : "light");
+        } catch {
+            // Storage unavailable (private mode); the choice lasts this visit.
+        }
     }
     return (
         <button
             type="button"
             onClick={toggle}
-            aria-label="Toggle theme"
-            className="rounded-full border border-[#d8e2dc] px-3 py-2 text-xs font-bold text-[#52605a]"
+            aria-label={dark ? "Gunakan tema terang" : "Gunakan tema gelap"}
+            title={dark ? "Tema terang" : "Tema gelap"}
+            className="rounded-full border border-line-strong p-2 text-ink-soft hover:bg-mint"
         >
-            {dark ? "Light" : "Dark"}
+            {dark ? <Sun size={16} /> : <Moon size={16} />}
         </button>
     );
 }

@@ -19,7 +19,7 @@ export function ReadingGate({
     }, []);
     if (!skip && remaining > 0)
         return (
-            <p className="mt-8 rounded-xl bg-[#fff3ce] px-4 py-3 text-sm font-semibold text-[#8c6a1a]">
+            <p className="mt-8 rounded-xl bg-gold-soft px-4 py-3 text-sm font-semibold text-gold-fg">
                 Kuis terbuka dalam {Math.floor(remaining / 60)}:
                 {String(remaining % 60).padStart(2, "0")}
             </p>

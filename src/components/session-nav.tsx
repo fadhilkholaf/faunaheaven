@@ -13,7 +13,7 @@ export function SignOutButton() {
         <button
             type="button"
             onClick={signOut}
-            className="text-sm font-semibold text-[#52605a] transition hover:text-[#1f7a5c]"
+            className="text-sm font-semibold text-ink-soft transition hover:text-forest-fg"
         >
             Keluar
         </button>

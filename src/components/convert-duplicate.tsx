@@ -29,14 +29,14 @@ export function ConvertDuplicate({ faunaEntryId }: { faunaEntryId: string }) {
                 type="button"
                 disabled={busy}
                 onClick={convert}
-                className="rounded-full bg-[#fff3ce] px-3 py-1.5 text-[11px] font-bold text-[#9b741d] disabled:opacity-50"
+                className="rounded-full bg-gold-soft px-3 py-1.5 text-[11px] font-bold text-gold-fg disabled:opacity-50"
             >
                 {busy ? "Menukar..." : "Tukar duplikat"}
             </button>
             {message && (
                 <span
                     role="status"
-                    className="ml-2 text-[11px] font-semibold text-[#1f7a5c]"
+                    className="ml-2 text-[11px] font-semibold text-forest-fg"
                 >
                     {message}
                 </span>

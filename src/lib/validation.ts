@@ -28,7 +28,7 @@ export function validationError(error: z.ZodError): ApiError {
     return {
         error: {
             code: "VALIDATION_ERROR",
-            message: "Please check the highlighted fields.",
+            message: "Periksa kembali isian yang ditandai.",
             fieldErrors: error.flatten().fieldErrors as Record<
                 string,
                 string[]

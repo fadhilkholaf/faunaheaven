@@ -5,6 +5,13 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
     ...nextVitals,
     ...nextTs,
+    {
+        rules: {
+            // Image URLs are entered by admins and can point at any host, which
+            // next/image cannot optimise without allow-listing every domain.
+            "@next/next/no-img-element": "off",
+        },
+    },
     // Override default ignores of eslint-config-next.
     globalIgnores([
         // Default ignores of eslint-config-next:

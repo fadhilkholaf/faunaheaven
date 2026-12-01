@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
         if (!user)
             return errorResponse(
                 "UNAUTHORIZED",
-                "Sign in to take quizzes and earn coins.",
+                "Masuk untuk mengerjakan kuis dan mendapatkan koin.",
                 401,
             );
         const parsed = quizSubmissionSchema.safeParse(await request.json());
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
         if (error instanceof Error && error.message === "JOURNAL_NOT_FOUND")
             return errorResponse(
                 "JOURNAL_NOT_FOUND",
-                "That journal quiz could not be found.",
+                "Kuis jurnal tidak ditemukan.",
                 404,
             );
         return handleRouteError(error);

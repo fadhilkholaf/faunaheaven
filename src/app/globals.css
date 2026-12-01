@@ -5,6 +5,23 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    /* FaunaHeaven palette — values switch with the .dark class below. */
+    --color-paper: var(--fh-paper);
+    --color-surface: var(--fh-surface);
+    --color-mint: var(--fh-mint);
+    --color-ink: var(--fh-ink);
+    --color-ink-soft: var(--fh-ink-soft);
+    --color-ink-muted: var(--fh-ink-muted);
+    --color-line: var(--fh-line);
+    --color-line-strong: var(--fh-line-strong);
+    --color-forest: var(--fh-forest);
+    --color-forest-fg: var(--fh-forest-fg);
+    --color-coral: var(--fh-coral);
+    --color-coral-soft: var(--fh-coral-soft);
+    --color-coral-fg: var(--fh-coral-fg);
+    --color-gold-soft: var(--fh-gold-soft);
+    --color-gold-line: var(--fh-gold-line);
+    --color-gold-fg: var(--fh-gold-fg);
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --font-sans: DM Sans, sans-serif;
@@ -74,24 +91,40 @@
 }
 
 :root {
-    --background: oklch(0.9751 0.0127 244.2507);
-    --foreground: oklch(0.3729 0.0306 259.7328);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.3729 0.0306 259.7328);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.3729 0.0306 259.7328);
-    --primary: oklch(0.7227 0.192 149.5793);
-    --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.9514 0.025 236.8242);
-    --secondary-foreground: oklch(0.4461 0.0263 256.8018);
-    --muted: oklch(0.967 0.0029 264.5419);
-    --muted-foreground: oklch(0.551 0.0234 264.3637);
-    --accent: oklch(0.9505 0.0507 163.0508);
-    --accent-foreground: oklch(0.3729 0.0306 259.7328);
+    --fh-paper: #fffaf4;
+    --fh-surface: #ffffff;
+    --fh-mint: #e3f2e8;
+    --fh-ink: #18352a;
+    --fh-ink-soft: #52605a;
+    --fh-ink-muted: #6c7b73;
+    --fh-line: #e5ece6;
+    --fh-line-strong: #d1ddd5;
+    --fh-forest: #1f7a5c;
+    --fh-forest-fg: #1f7a5c;
+    --fh-coral: #e87552;
+    --fh-coral-soft: #fff0e9;
+    --fh-coral-fg: #b54d32;
+    --fh-gold-soft: #fff3ce;
+    --fh-gold-line: #f0d99a;
+    --fh-gold-fg: #8c6a1a;
+    --background: var(--fh-paper);
+    --foreground: var(--fh-ink);
+    --card: var(--fh-surface);
+    --card-foreground: var(--fh-ink);
+    --popover: var(--fh-surface);
+    --popover-foreground: var(--fh-ink);
+    --primary: var(--fh-forest);
+    --primary-foreground: #ffffff;
+    --secondary: var(--fh-mint);
+    --secondary-foreground: var(--fh-ink);
+    --muted: var(--fh-mint);
+    --muted-foreground: var(--fh-ink-muted);
+    --accent: var(--fh-mint);
+    --accent-foreground: var(--fh-ink);
     --destructive: oklch(0.6368 0.2078 25.3313);
-    --border: oklch(0.9276 0.0058 264.5313);
-    --input: oklch(0.9276 0.0058 264.5313);
-    --ring: oklch(0.7227 0.192 149.5793);
+    --border: var(--fh-line);
+    --input: var(--fh-line-strong);
+    --ring: var(--fh-forest);
     --chart-1: oklch(0.7227 0.192 149.5793);
     --chart-2: oklch(0.6959 0.1491 162.4796);
     --chart-3: oklch(0.596 0.1274 163.2254);
@@ -136,24 +169,40 @@
 }
 
 .dark {
-    --background: oklch(0.2077 0.0398 265.7549);
-    --foreground: oklch(0.8717 0.0093 258.3382);
-    --card: oklch(0.2795 0.0368 260.031);
-    --card-foreground: oklch(0.8717 0.0093 258.3382);
-    --popover: oklch(0.2795 0.0368 260.031);
-    --popover-foreground: oklch(0.8717 0.0093 258.3382);
-    --primary: oklch(0.7729 0.1535 163.2231);
-    --primary-foreground: oklch(0.2077 0.0398 265.7549);
-    --secondary: oklch(0.3351 0.0331 260.912);
-    --secondary-foreground: oklch(0.7118 0.0129 286.0665);
-    --muted: oklch(0.2463 0.0275 259.9628);
-    --muted-foreground: oklch(0.551 0.0234 264.3637);
-    --accent: oklch(0.3729 0.0306 259.7328);
-    --accent-foreground: oklch(0.7118 0.0129 286.0665);
+    --fh-paper: #0f211b;
+    --fh-surface: #172d25;
+    --fh-mint: #1d3d30;
+    --fh-ink: #e7f1eb;
+    --fh-ink-soft: #c6d6cd;
+    --fh-ink-muted: #9fb5a9;
+    --fh-line: #29483b;
+    --fh-line-strong: #3a5f4e;
+    --fh-forest: #23835f;
+    --fh-forest-fg: #8ed1ae;
+    --fh-coral: #e87552;
+    --fh-coral-soft: #3a241c;
+    --fh-coral-fg: #f3a387;
+    --fh-gold-soft: #3b321d;
+    --fh-gold-line: #665324;
+    --fh-gold-fg: #f4ca62;
+    --background: var(--fh-paper);
+    --foreground: var(--fh-ink);
+    --card: var(--fh-surface);
+    --card-foreground: var(--fh-ink);
+    --popover: var(--fh-surface);
+    --popover-foreground: var(--fh-ink);
+    --primary: var(--fh-forest);
+    --primary-foreground: #ffffff;
+    --secondary: var(--fh-mint);
+    --secondary-foreground: var(--fh-ink);
+    --muted: var(--fh-mint);
+    --muted-foreground: var(--fh-ink-muted);
+    --accent: var(--fh-mint);
+    --accent-foreground: var(--fh-ink);
     --destructive: oklch(0.6368 0.2078 25.3313);
-    --border: oklch(0.4461 0.0263 256.8018);
-    --input: oklch(0.4461 0.0263 256.8018);
-    --ring: oklch(0.7729 0.1535 163.2231);
+    --border: var(--fh-line);
+    --input: var(--fh-line-strong);
+    --ring: var(--fh-forest);
     --chart-1: oklch(0.7729 0.1535 163.2231);
     --chart-2: oklch(0.7845 0.1325 181.912);
     --chart-3: oklch(0.7227 0.192 149.5793);
@@ -245,133 +294,4 @@
 .ecokuji-card-in {
     opacity: 0;
     animation: ecokuji-card-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-.dark body {
-    background: #0f211b;
-    color: #e7f1eb;
-}
-.dark main {
-    background-color: #0f211b !important;
-    color: #e7f1eb;
-}
-.dark main .bg-white,
-.dark main .bg-\[\#fffdf9\] {
-    background-color: #172d25 !important;
-}
-.dark main .text-\[\#18352a\],
-.dark main .text-\[\#244337\],
-.dark main .text-\[\#1e2925\] {
-    color: #e7f1eb !important;
-}
-.dark main .text-\[\#708078\],
-.dark main .text-\[\#687870\],
-.dark main .text-\[\#52635a\] {
-    color: #b4c8bd !important;
-}
-.dark main .border-\[\#e5ece6\],
-.dark main .border-\[\#e9eee9\] {
-    border-color: #29483b !important;
-}
-
-/* Global dark-surface coverage for pages that use editorial utility colors. */
-.dark main [class~="bg-[#fffaf4]"],
-.dark main [class~="bg-white"],
-.dark main [class~="bg-white/65"],
-.dark main [class~="bg-[#fffdf9]"],
-.dark main [class~="bg-[#fff0e9]"],
-.dark main [class~="bg-[#fff3ce]"] {
-    background-color: #172d25 !important;
-}
-
-.dark main [class~="text-[#18352a]"],
-.dark main [class~="text-[#244337]"],
-.dark main [class~="text-[#1e2925]"],
-.dark main [class~="text-[#2c4138]"],
-.dark main [class~="text-[#203d31]"] {
-    color: #e7f1eb !important;
-}
-
-.dark main [class~="text-[#708078]"],
-.dark main [class~="text-[#687870]"],
-.dark main [class~="text-[#52635a]"],
-.dark main [class~="text-[#75847b]"],
-.dark main [class~="text-[#7a8980]"],
-.dark main [class~="text-[#52605a]"] {
-    color: #b4c8bd !important;
-}
-
-.dark main [class~="border-[#e5ece6]"],
-.dark main [class~="border-[#e9eee9]"],
-.dark main [class~="border-[#edf1ed]"],
-.dark main [class~="border-[#d8e2dc]"],
-.dark main [class~="border-[#dce7df]"] {
-    border-color: #29483b !important;
-}
-
-.dark main [class~="bg-[#e3f2e8]"],
-.dark main [class~="bg-[#e8f0e8]"],
-.dark main [class~="bg-[#e9efea]"] {
-    background-color: #1d3d30 !important;
-}
-
-.dark main input,
-.dark main textarea,
-.dark main select {
-    background-color: #12251e !important;
-    border-color: #315342 !important;
-    color: #e7f1eb !important;
-}
-
-.dark main input::placeholder,
-.dark main textarea::placeholder {
-    color: #8ca99a !important;
-}
-
-/* Keep shared navigation, dialogs, and footer surfaces in sync with page content. */
-.dark [class~="bg-white"],
-.dark [class~="bg-white/65"],
-.dark [class~="bg-[#fffaf4]"],
-.dark [class~="bg-[#fffdf9]"],
-.dark [class~="bg-[#fff0e9]"],
-.dark [class~="bg-[#fff3ce]"] {
-    background-color: #172d25 !important;
-}
-
-.dark [class~="text-[#18352a]"],
-.dark [class~="text-[#244337]"],
-.dark [class~="text-[#1e2925]"],
-.dark [class~="text-[#2c4138]"],
-.dark [class~="text-[#203d31]"] {
-    color: #e7f1eb !important;
-}
-
-.dark [class~="text-[#708078]"],
-.dark [class~="text-[#687870]"],
-.dark [class~="text-[#52635a]"],
-.dark [class~="text-[#75847b]"],
-.dark [class~="text-[#7a8980]"],
-.dark [class~="text-[#52605a]"] {
-    color: #b4c8bd !important;
-}
-
-.dark [class~="border-[#e5ece6]"],
-.dark [class~="border-[#e9eee9]"],
-.dark [class~="border-[#edf1ed]"],
-.dark [class~="border-[#d8e2dc]"],
-.dark [class~="border-[#dce7df]"] {
-    border-color: #29483b !important;
-}
-
-.dark input,
-.dark textarea,
-.dark select {
-    background-color: #12251e !important;
-    border-color: #315342 !important;
-    color: #e7f1eb !important;
-}
-
-.dark input::placeholder,
-.dark textarea::placeholder {
-    color: #8ca99a !important;
 }

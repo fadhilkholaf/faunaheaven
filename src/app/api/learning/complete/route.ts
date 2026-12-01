@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
         if (!user)
             return errorResponse(
                 "UNAUTHORIZED",
-                "Please sign in to continue.",
+                "Silakan masuk untuk melanjutkan.",
                 401,
             );
         const parsed = moduleCompletionSchema.safeParse(await request.json());
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
         if (error instanceof Error && error.message === "NOT_ENROLLED")
             return errorResponse(
                 "NOT_ENROLLED",
-                "Enroll in this course before completing modules.",
+                "Ikuti kursus ini sebelum menyelesaikan modul.",
                 403,
             );
         return handleRouteError(error);

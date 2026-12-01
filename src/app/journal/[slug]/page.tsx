@@ -1,11 +1,42 @@
+import type { Metadata } from "next";
+import { sharedOpenGraph } from "../../../lib/site";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "../../../lib/prisma";
 import { QuizCard } from "../../../components/quiz-card";
 import { ReadingGate } from "../../../components/reading-gate";
 import { getCurrentUser } from "../../../lib/server-auth";
+import { SiteNav } from "../../../components/site-nav";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+    params,
+}: {
+    params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+    const { slug } = await params;
+    const journal = await prisma.journal.findUnique({
+        where: { slug },
+        select: { title: true, excerpt: true, imageUrl: true, createdAt: true, updatedAt: true },
+    });
+    if (!journal) return { title: "Artikel tidak ditemukan" };
+    return {
+        title: journal.title,
+        description: journal.excerpt,
+        alternates: { canonical: `/journal/${slug}` },
+        openGraph: {
+            ...sharedOpenGraph,
+            type: "article",
+            title: journal.title,
+            description: journal.excerpt,
+            publishedTime: journal.createdAt.toISOString(),
+            modifiedTime: journal.updatedAt.toISOString(),
+            images: [{ url: journal.imageUrl, alt: journal.title }],
+        },
+        twitter: { images: [journal.imageUrl] },
+    };
+}
 
 export default async function JournalDetail({
     params,
@@ -37,9 +68,10 @@ export default async function JournalDetail({
           })
         : null;
     return (
-        <main className="min-h-screen bg-[#fffaf4] px-6 py-10 text-[#1e2925] lg:px-10">
-            <article className="mx-auto max-w-3xl">
-                <Link href="/journal" className="font-bold text-[#1f7a5c]">
+        <main className="min-h-screen bg-paper text-ink">
+            <SiteNav />
+            <article className="mx-auto max-w-3xl px-6 py-10 lg:px-10">
+                <Link href="/journal" className="font-bold text-forest-fg">
                     ← Semua cerita jurnal
                 </Link>
                 <img
@@ -47,17 +79,23 @@ export default async function JournalDetail({
                     alt={journal.title}
                     className="mt-10 aspect-[1.8] w-full rounded-[30px] object-cover"
                 />
-                <p className="mt-10 text-xs font-bold tracking-[0.16em] text-[#e87552] uppercase">
+                <p className="mt-10 text-xs font-bold tracking-[0.16em] text-coral uppercase">
                     {categoryLabels[journal.category.toLowerCase()] ?? journal.category} · {journal.readingMin} menit baca
                 </p>
-                <h1 className="mt-3 font-serif text-5xl leading-tight text-[#18352a]">
+                <h1 className="mt-3 font-serif text-5xl leading-tight text-ink">
                     {journal.title}
                 </h1>
-                <p className="mt-6 text-xl leading-8 text-[#687870]">
+                <p className="mt-6 text-xl leading-8 text-ink-muted">
                     {journal.excerpt}
                 </p>
-                <div className="mt-10 space-y-6 text-lg leading-9 text-[#52635a]">
-                    <p>{journal.content}</p>
+                <div className="mt-10 space-y-6 text-lg leading-9 text-ink-soft">
+                    {journal.content
+                        .split(/\n\s*\n/)
+                        .map((paragraph) => paragraph.trim())
+                        .filter(Boolean)
+                        .map((paragraph, index) => (
+                            <p key={index}>{paragraph}</p>
+                        ))}
                     <p>
                         Belajar dan peduli tidak pernah terpisah. Semakin kita
                         memperhatikan, semakin bijak kita berbagi ruang hidup

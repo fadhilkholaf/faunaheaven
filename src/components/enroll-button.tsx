@@ -29,7 +29,7 @@ export function EnrollButton({
         <button
             onClick={enroll}
             disabled={busy}
-            className="rounded-full bg-[#e87552] px-6 py-3.5 text-sm font-bold text-white disabled:cursor-wait disabled:opacity-60"
+            className="rounded-full bg-coral px-6 py-3.5 text-sm font-bold text-white disabled:cursor-wait disabled:opacity-60"
         >
             {busy
                 ? "Mendaftar..."

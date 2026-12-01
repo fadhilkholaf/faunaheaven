@@ -22,38 +22,38 @@ export function ProfileForm({
         if (response.ok) router.refresh();
     }
     return (
-        <div className="mt-8 rounded-[24px] border border-[#e5ece6] bg-white p-6">
-            <h2 className="text-lg font-bold text-[#244337]">
+        <div className="mt-8 rounded-[24px] border border-line bg-surface p-6">
+            <h2 className="text-lg font-bold text-ink">
                 Ubah profilmu
             </h2>
-            <label className="mt-5 block text-sm font-semibold text-[#52635a]">
+            <label className="mt-5 block text-sm font-semibold text-ink-soft">
                 Nama tampilan
                 <input
                     value={name}
                     onChange={(event) => setName(event.target.value)}
-                    className="mt-2 w-full rounded-xl border border-[#d8e2dc] px-4 py-3 outline-none focus:ring-2 focus:ring-[#1f7a5c]"
+                    className="mt-2 w-full rounded-xl border border-line-strong px-4 py-3 outline-none focus:ring-2 focus:ring-forest"
                 />
             </label>
-            <label className="mt-4 block text-sm font-semibold text-[#52635a]">
+            <label className="mt-4 block text-sm font-semibold text-ink-soft">
                 Bio
                 <textarea
                     value={about}
                     onChange={(event) => setAbout(event.target.value)}
                     rows={3}
-                    className="mt-2 w-full rounded-xl border border-[#d8e2dc] px-4 py-3 outline-none focus:ring-2 focus:ring-[#1f7a5c]"
+                    className="mt-2 w-full rounded-xl border border-line-strong px-4 py-3 outline-none focus:ring-2 focus:ring-forest"
                 />
             </label>
             <div className="mt-5 flex items-center gap-4">
                 <button
                     onClick={save}
-                    className="rounded-full bg-[#1f7a5c] px-5 py-3 text-sm font-bold text-white"
+                    className="rounded-full bg-forest px-5 py-3 text-sm font-bold text-white"
                 >
                     Simpan perubahan
                 </button>
                 {saved && (
                     <span
                         role="status"
-                        className="text-sm font-semibold text-[#1f7a5c]"
+                        className="text-sm font-semibold text-forest-fg"
                     >
                         Tersimpan.
                     </span>

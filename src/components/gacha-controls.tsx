@@ -85,14 +85,14 @@ export function GachaControls({
                 <button
                     disabled={busy}
                     onClick={() => spin(1)}
-                    className="rounded-full bg-[#1f7a5c] px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+                    className="rounded-full bg-forest px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
                 >
                     Tarik 1 · {spinCost}
                 </button>
                 <button
                     disabled={busy}
                     onClick={() => spin(10)}
-                    className="rounded-full bg-[#e87552] px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+                    className="rounded-full bg-coral px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
                 >
                     Tarik 10 · {tenSpinCost}
                 </button>
@@ -100,7 +100,7 @@ export function GachaControls({
             {message && !showResults && (
                 <p
                     role="status"
-                    className="mt-3 text-sm font-semibold text-[#1f7a5c]"
+                    className="mt-3 text-sm font-semibold text-forest-fg"
                 >
                     {message}
                 </p>
@@ -112,12 +112,12 @@ export function GachaControls({
                     aria-modal="true"
                     aria-label="Hasil tarikan EcoKuji"
                 >
-                    <div className="relative w-full max-w-3xl rounded-[30px] bg-[#fffaf4] p-6 shadow-2xl sm:p-9">
+                    <div className="relative w-full max-w-3xl rounded-[30px] bg-paper p-6 shadow-2xl sm:p-9">
                         <button
                             type="button"
                             onClick={() => setShowResults(false)}
                             disabled={busy || Boolean(converting)}
-                            className="absolute top-5 right-5 rounded-full px-3 py-1 text-xl text-[#708078] hover:bg-[#e8f0e8]"
+                            className="absolute top-5 right-5 rounded-full px-3 py-1 text-xl text-ink-muted hover:bg-mint"
                             aria-label="Tutup hasil"
                         >
                             ×
@@ -129,19 +129,19 @@ export function GachaControls({
                                     <span>✧</span>
                                     <span>✦</span>
                                 </div>
-                                <h3 className="mt-8 font-serif text-3xl text-[#18352a]">
+                                <h3 className="mt-8 font-serif text-3xl text-ink">
                                     Sedang memanggil keajaiban...
                                 </h3>
-                                <p className="mt-2 text-sm text-[#708078]">
+                                <p className="mt-2 text-sm text-ink-muted">
                                     Alam sedang memilih penemuan berikutnya
                                 </p>
                             </div>
                         ) : (
                             <>
-                                <p className="text-xs font-bold tracking-[0.16em] text-[#e87552] uppercase">
+                                <p className="text-xs font-bold tracking-[0.16em] text-coral uppercase">
                                     Hasil EcoKuji
                                 </p>
-                                <h3 className="mt-2 font-serif text-3xl text-[#18352a]">
+                                <h3 className="mt-2 font-serif text-3xl text-ink">
                                     {message}
                                 </h3>
                                 <div
@@ -150,12 +150,12 @@ export function GachaControls({
                                     {draws.map((draw, index) => (
                                         <div
                                             key={draw.id}
-                                            className={`ecokuji-card-in rounded-2xl bg-white p-2 text-center shadow-sm ${draw.isDuplicate ? "ring-2 ring-[#e87552]" : ""}`}
+                                            className={`ecokuji-card-in rounded-2xl bg-surface p-2 text-center shadow-sm ${draw.isDuplicate ? "ring-2 ring-coral" : ""}`}
                                             style={{
                                                 animationDelay: `${index * 70}ms`,
                                             }}
                                         >
-                                            <div className="aspect-square overflow-hidden rounded-xl bg-[#e3f2e8]">
+                                            <div className="aspect-square overflow-hidden rounded-xl bg-mint">
                                                 <img
                                                     src={
                                                         draw.prize.faunaEntry
@@ -168,14 +168,14 @@ export function GachaControls({
                                                     className="h-full w-full object-cover"
                                                 />
                                             </div>
-                                            <p className="mt-2 truncate text-xs font-bold text-[#244337]">
+                                            <p className="mt-2 truncate text-xs font-bold text-ink">
                                                 {draw.prize.faunaEntry.name}
                                             </p>
-                                            <p className="text-[10px] font-bold text-[#e87552] uppercase">
+                                            <p className="text-[10px] font-bold text-coral uppercase">
                                                 {draw.prize.faunaEntry.rarity.toLowerCase()}
                                             </p>
                                             {draw.isDuplicate && (
-                                                <p className="mt-2 text-[10px] font-bold tracking-wide text-[#e87552] uppercase">Duplikat</p>
+                                                <p className="mt-2 text-[10px] font-bold tracking-wide text-coral uppercase">Duplikat</p>
                                             )}
                                         </div>
                                     ))}
@@ -185,7 +185,7 @@ export function GachaControls({
                                         type="button"
                                         disabled={Boolean(converting) || !draws.some((draw) => draw.isDuplicate)}
                                         onClick={convertDuplicates}
-                                        className="w-full rounded-full bg-[#e87552] px-5 py-3 text-sm font-bold text-white disabled:opacity-50"
+                                        className="w-full rounded-full bg-coral px-5 py-3 text-sm font-bold text-white disabled:opacity-50"
                                     >
                                         {converting === "all" ? "Menukar..." : "Tukar duplikat"}
                                     </button>
@@ -193,7 +193,7 @@ export function GachaControls({
                                         type="button"
                                         disabled={Boolean(converting)}
                                         onClick={() => setShowResults(false)}
-                                        className="w-full rounded-full bg-[#1f7a5c] px-5 py-3 text-sm font-bold text-white disabled:opacity-50"
+                                        className="w-full rounded-full bg-forest px-5 py-3 text-sm font-bold text-white disabled:opacity-50"
                                     >
                                         Lanjut menjelajah
                                     </button>

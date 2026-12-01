@@ -19,20 +19,20 @@ export async function POST(request: NextRequest) {
         if (!user)
             return errorResponse(
                 "UNAUTHORIZED",
-                "Sign in to spin EcoKuji.",
+                "Masuk untuk memutar EcoKuji.",
                 401,
             );
         if (!rateLimit(`gacha:${user.id}`, 12))
             return errorResponse(
                 "RATE_LIMITED",
-                "Too many spins. Please wait a moment.",
+                "Terlalu banyak putaran. Tunggu sebentar.",
                 429,
             );
         const parsed = schema.safeParse(await request.json());
         if (!parsed.success)
             return errorResponse(
                 "VALIDATION_ERROR",
-                "Invalid spin request.",
+                "Permintaan putaran tidak valid.",
                 400,
             );
         try {
@@ -55,9 +55,11 @@ export async function POST(request: NextRequest) {
             )
                 return errorResponse(
                     error.message,
-                    error.message === "INSUFFICIENT_COINS"
-                        ? "You need more coins for this spin."
-                        : "This banner is not available.",
+                    {
+                        INSUFFICIENT_COINS: "Koinmu belum cukup untuk putaran ini.",
+                        INSUFFICIENT_STOCK: "Stok hadiah banner ini tidak cukup.",
+                        BANNER_UNAVAILABLE: "Banner ini sedang tidak tersedia.",
+                    }[error.message] ?? "Putaran tidak dapat diproses.",
                     409,
                 );
             throw error;

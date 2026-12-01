@@ -10,7 +10,7 @@ import { profileSchema, validationError } from "../../../lib/validation";
 
 export async function GET() {
     const user = await getCurrentUser();
-    if (!user) return errorResponse("UNAUTHORIZED", "Please sign in.", 401);
+    if (!user) return errorResponse("UNAUTHORIZED", "Silakan masuk.", 401);
     const profile = await prisma.userProfile.findUnique({
         where: { userId: user.id },
         select: { displayName: true, bio: true },
@@ -27,7 +27,7 @@ export async function PATCH(request: NextRequest) {
         if (!user)
             return errorResponse(
                 "UNAUTHORIZED",
-                "Please sign in to edit your profile.",
+                "Masuk untuk mengubah profilmu.",
                 401,
             );
         const parsed = profileSchema.safeParse(await request.json());

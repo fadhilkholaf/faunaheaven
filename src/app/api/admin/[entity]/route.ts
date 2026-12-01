@@ -1,5 +1,4 @@
 import { NextRequest } from "next/server";
-import { z } from "zod";
 import { prisma } from "../../../../lib/prisma";
 import { requireAdmin } from "../../../../lib/server-auth";
 import {
@@ -7,140 +6,76 @@ import {
     errorResponse,
     handleRouteError,
 } from "../../../../lib/api";
+import { validationError } from "../../../../lib/validation";
+import {
+    adminSchema,
+    getAdminResource,
+} from "../../../../lib/admin/resources";
+import {
+    describePrismaError,
+    serverResources,
+} from "../../../../lib/admin/server";
 
-const createSchema = z.object({
-    name: z.string().min(2).optional(),
-    title: z.string().min(2).optional(),
-    question: z.string().min(2).optional(),
-    answer: z.string().min(2).optional(),
-    code: z.string().min(3).optional(),
-    rewardCoins: z.number().int().nonnegative().optional(),
-    description: z.string().optional(),
-    slug: z.string().min(2).optional(),
-    category: z.string().optional(),
-});
+type Params = { params: Promise<{ entity: string }> };
 
-export async function GET(
-    _request: NextRequest,
-    { params }: { params: Promise<{ entity: string }> },
-) {
+export async function GET(_request: NextRequest, { params }: Params) {
     try {
         await requireAdmin();
         const { entity } = await params;
-        const data =
-            entity === "users"
-                ? await prisma.user.findMany({
-                      select: {
-                          id: true,
-                          name: true,
-                          email: true,
-                          role: true,
-                          createdAt: true,
-                      },
-                      orderBy: { createdAt: "desc" },
-                  })
-                : entity === "courses"
-                  ? await prisma.course.findMany({
-                        include: { category: true },
-                        orderBy: { createdAt: "desc" },
-                    })
-                  : entity === "journal"
-                    ? await prisma.journal.findMany({
-                          orderBy: { createdAt: "desc" },
-                      })
-                    : entity === "faqs"
-                      ? await prisma.fAQ.findMany({
-                            orderBy: { position: "asc" },
-                        })
-                      : entity === "ecokuji"
-                        ? await prisma.gachaBanner.findMany({
-                              include: { prizes: true },
-                              orderBy: { createdAt: "desc" },
-                          })
-                        : entity === "faunadex"
-                          ? await prisma.faunaEntry.findMany({
-                                orderBy: { createdAt: "desc" },
-                            })
-                          : entity === "missions"
-                            ? await prisma.dailyMission.findMany({
-                                  orderBy: { createdAt: "desc" },
-                              })
-                            : entity === "promos"
-                              ? await prisma.promoCode.findMany({
-                                    orderBy: { createdAt: "desc" },
-                                })
-                              : null;
-        if (!data)
-            return errorResponse("NOT_FOUND", "Admin resource not found.", 404);
-        return dataResponse(data);
+        const server = serverResources[entity];
+        if (!server || !getAdminResource(entity))
+            return errorResponse("NOT_FOUND", "Sumber data admin tidak ditemukan.", 404);
+        const rows = await server.delegate().findMany(server.list);
+        return dataResponse(server.toForm ? rows.map(server.toForm) : rows);
     } catch (error) {
         return handleRouteError(error);
     }
 }
 
-export async function POST(
-    request: NextRequest,
-    { params }: { params: Promise<{ entity: string }> },
-) {
+export async function POST(request: NextRequest, { params }: Params) {
     try {
         const user = await requireAdmin();
         const { entity } = await params;
-        const parsed = createSchema.safeParse(await request.json());
-        if (!parsed.success)
-            return errorResponse(
-                "VALIDATION_ERROR",
-                "Invalid admin data.",
-                400,
-            );
-        const input = parsed.data;
-        let created: unknown;
-        if (entity === "faqs")
-            created = await prisma.fAQ.create({
-                data: {
-                    category: input.category ?? "General",
-                    question: input.question ?? input.title ?? "",
-                    answer: input.answer ?? input.description ?? "",
-                },
-            });
-        else if (entity === "promos")
-            created = await prisma.promoCode.create({
-                data: {
-                    code: input.code?.toUpperCase() ?? "",
-                    rewardCoins: input.rewardCoins ?? 0,
-                },
-            });
-        else if (entity === "faunadex")
-            created = await prisma.faunaEntry.create({
-                data: {
-                    slug:
-                        input.slug ??
-                        input.name?.toLowerCase().replaceAll(" ", "-") ??
-                        "entry",
-                    name: input.name ?? input.title ?? "Wildlife entry",
-                    scientificName: "To be added",
-                    description: input.description ?? "",
-                    imageUrl:
-                        "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=800&q=85",
-                    habitat: "To be added",
-                    rarity: "COMMON",
-                },
-            });
-        else
+        const resource = getAdminResource(entity);
+        const server = serverResources[entity];
+        if (!resource || !server)
+            return errorResponse("NOT_FOUND", "Sumber data admin tidak ditemukan.", 404);
+        if (!resource.canCreate)
             return errorResponse(
                 "UNSUPPORTED",
-                "Use the dedicated admin editor for this resource.",
-                400,
+                `Data ${resource.singular} tidak dapat dibuat dari admin.`,
+                405,
             );
+        const parsed = adminSchema(resource, "create").safeParse(
+            await request.json().catch(() => null),
+        );
+        if (!parsed.success)
+            return Response.json(validationError(parsed.error), { status: 400 });
+        const fieldErrors = server.validate?.(parsed.data, null);
+        if (fieldErrors)
+            return errorResponse(
+                "VALIDATION_ERROR",
+                "Periksa kembali isian yang ditandai.",
+                400,
+                Object.fromEntries(
+                    Object.entries(fieldErrors).map(([k, v]) => [k, [v]]),
+                ),
+            );
+        const data = server.toDb ? server.toDb(parsed.data) : parsed.data;
+        const created = await server.delegate().create({ data });
         await prisma.adminAuditLog.create({
             data: {
                 userId: user.id,
                 action: "CREATE",
                 entity,
-                entityId: (created as { id: string }).id,
+                entityId: String(created.id),
+                details: JSON.parse(JSON.stringify(parsed.data)),
             },
         });
         return dataResponse(created, 201);
     } catch (error) {
+        const known = describePrismaError(error);
+        if (known) return errorResponse(known.code, known.message, known.status);
         return handleRouteError(error);
     }
 }

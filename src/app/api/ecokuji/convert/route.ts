@@ -14,14 +14,14 @@ export async function POST(request: NextRequest) {
         if (!user)
             return errorResponse(
                 "UNAUTHORIZED",
-                "Sign in to manage your collection.",
+                "Masuk untuk mengelola koleksimu.",
                 401,
             );
         const parsed = schema.safeParse(await request.json());
         if (!parsed.success)
             return errorResponse(
                 "VALIDATION_ERROR",
-                "Invalid collection request.",
+                "Permintaan koleksi tidak valid.",
                 400,
             );
         return dataResponse(
@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
         )
             return errorResponse(
                 error.message,
-                "You do not have enough duplicates to convert.",
+                "Kamu tidak punya kartu duplikat untuk ditukar.",
                 409,
             );
         return handleRouteError(error);

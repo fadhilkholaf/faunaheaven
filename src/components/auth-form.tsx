@@ -34,26 +34,26 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
     return (
         <form onSubmit={submit} className="space-y-4">
             {mode === "signup" && (
-                <label className="block text-sm font-semibold text-[#385247]">
+                <label className="block text-sm font-semibold text-ink-soft">
                     Nama
                     <input
                         name="name"
                         required
                         minLength={2}
-                        className="mt-2 w-full rounded-xl border border-[#d8e2dc] bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-[#1f7a5c]"
+                        className="mt-2 w-full rounded-xl border border-line-strong bg-surface px-4 py-3 outline-none focus:ring-2 focus:ring-forest"
                     />
                 </label>
             )}
-            <label className="block text-sm font-semibold text-[#385247]">
+            <label className="block text-sm font-semibold text-ink-soft">
                 Surel
                 <input
                     name="email"
                     type="email"
                     required
-                    className="mt-2 w-full rounded-xl border border-[#d8e2dc] bg-white px-4 py-3 outline-none focus:ring-2 focus:ring-[#1f7a5c]"
+                    className="mt-2 w-full rounded-xl border border-line-strong bg-surface px-4 py-3 outline-none focus:ring-2 focus:ring-forest"
                 />
             </label>
-            <label className="block text-sm font-semibold text-[#385247]">
+            <label className="block text-sm font-semibold text-ink-soft">
                 Kata sandi
                 <div className="relative mt-2">
                     <input
@@ -61,14 +61,14 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
                         type={showPassword ? "text" : "password"}
                         required
                         minLength={8}
-                        className="w-full rounded-xl border border-[#d8e2dc] bg-white px-4 py-3 pr-12 outline-none focus:ring-2 focus:ring-[#1f7a5c]"
+                        className="w-full rounded-xl border border-line-strong bg-surface px-4 py-3 pr-12 outline-none focus:ring-2 focus:ring-forest"
                     />
                     <button
                         type="button"
                         aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"}
                         aria-pressed={showPassword}
                         onClick={() => setShowPassword((value) => !value)}
-                        className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-2 text-[#708078] hover:bg-[#e8f0e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f7a5c]"
+                        className="absolute top-1/2 right-3 -translate-y-1/2 rounded-lg p-2 text-ink-muted hover:bg-mint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
                     >
                         {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
@@ -77,14 +77,14 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             {error && (
                 <p
                     role="alert"
-                    className="rounded-xl bg-[#fff0e9] px-4 py-3 text-sm text-[#b54d32]"
+                    className="rounded-xl bg-coral-soft px-4 py-3 text-sm text-coral-fg"
                 >
                     {error}
                 </p>
             )}
             <button
                 disabled={busy}
-                className="w-full rounded-full bg-[#1f7a5c] px-5 py-3.5 text-sm font-bold text-white disabled:opacity-50"
+                className="w-full rounded-full bg-forest px-5 py-3.5 text-sm font-bold text-white disabled:opacity-50"
             >
                 {busy
                     ? "Memproses..."

@@ -1,10 +1,19 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "../../lib/prisma";
 import { getCurrentUser } from "../../lib/server-auth";
 import { ConvertDuplicate } from "../../components/convert-duplicate";
-import { MainNav } from "../../components/main-nav";
+import { SiteNav } from "../../components/site-nav";
 import { FaunaDetailDialog } from "../../components/fauna-detail-dialog";
+
+export const metadata: Metadata = {
+    title: "FaunaDex",
+    description:
+        "Koleksi kartu satwa yang sudah kamu temukan di FaunaHeaven.",
+    alternates: { canonical: "/faunadex" },
+    robots: { index: false, follow: false },
+};
 
 export default async function FaunaDexPage() {
     const user = await getCurrentUser();
@@ -20,26 +29,26 @@ export default async function FaunaDexPage() {
         (entry) => entry.collections[0]?.quantity,
     ).length;
     return (
-        <main className="min-h-screen bg-[#fffaf4] text-[#1e2925]">
-            <MainNav userName={user.name} />
+        <main className="min-h-screen bg-paper text-ink">
+            <SiteNav />
             <section className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
-                <Link href="/" className="font-bold text-[#1f7a5c]">
+                <Link href="/" className="font-bold text-forest-fg">
                     ← FaunaHeaven
                 </Link>
                 <div className="mt-16 flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <p className="text-xs font-bold tracking-wider text-[#e87552] uppercase">
+                        <p className="text-xs font-bold tracking-wider text-coral uppercase">
                             Koleksi kehidupanmu
                         </p>
-                        <h1 className="mt-2 font-serif text-5xl text-[#18352a]">
+                        <h1 className="mt-2 font-serif text-5xl text-ink">
                             FaunaDex
                         </h1>
                     </div>
                     <div className="text-right">
-                        <p className="text-sm font-bold text-[#1f7a5c]">
+                        <p className="text-sm font-bold text-forest-fg">
                             {unlocked}/{entries.length} ditemukan
                         </p>
-                        <p className="mt-1 text-xs font-semibold text-[#9b741d]">
+                        <p className="mt-1 text-xs font-semibold text-gold-fg">
                             {wallet?.coins ?? 0} koin tersedia
                         </p>
                     </div>
@@ -50,7 +59,7 @@ export default async function FaunaDexPage() {
                         return (
                             <article
                                 key={entry.id}
-                                className={`overflow-hidden rounded-[24px] border border-[#e5ece6] bg-white ${!quantity ? "opacity-55 grayscale" : ""}`}
+                                className={`overflow-hidden rounded-[24px] border border-line bg-surface ${!quantity ? "opacity-55 grayscale" : ""}`}
                             >
                                 <img
                                     src={entry.imageUrl}
@@ -59,20 +68,20 @@ export default async function FaunaDexPage() {
                                 />
                                 <div className="p-4">
                                     <div className="flex items-center justify-between gap-2">
-                                        <h2 className="font-bold text-[#244337]">
+                                        <h2 className="font-bold text-ink">
                                             {entry.name}
                                         </h2>
-                                        <span className="text-[10px] font-bold text-[#e87552] uppercase">
+                                        <span className="text-[10px] font-bold text-coral uppercase">
                                             {entry.rarity.toLowerCase()}
                                         </span>
                                     </div>
-                                    <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-[#708078]" title={entry.description}>
+                                    <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-ink-muted" title={entry.description}>
                                         {entry.description}
                                     </p>
-                                    <p className="mt-2 text-[11px] font-semibold text-[#87948c]">
+                                    <p className="mt-2 text-[11px] font-semibold text-ink-muted">
                                         {entry.habitat} · {entry.scientificName}
                                     </p>
-                                    <p className="mt-2 text-xs font-bold text-[#1f7a5c]">
+                                    <p className="mt-2 text-xs font-bold text-forest-fg">
                                         {quantity
                                             ? `x${quantity} terkumpul`
                                             : "Terkunci"}

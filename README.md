@@ -1,50 +1,81 @@
 # FaunaHeaven
 
-FaunaHeaven is a wildlife education platform built with Next.js App Router, TypeScript, PostgreSQL, Prisma, Better Auth, Tailwind CSS, shadcn/ui, and Zod.
+FaunaHeaven is an Indonesian-language wildlife education platform: learners take short conservation courses, read journal articles with quizzes, earn coins, and spend them on EcoKuji (a gacha) to collect FaunaDex animal cards.
+
+Built with Next.js 16 (App Router), React 19, TypeScript, PostgreSQL, Prisma 7, Better Auth, Tailwind CSS 4, shadcn/ui and Zod.
 
 ## Getting started
 
-1. Copy `.env` values for `DATABASE_URL`, `BETTER_AUTH_SECRET`, and `BETTER_AUTH_URL`.
-2. Install dependencies with `npm install` or `bun install`.
-3. Apply the database schema:
+1. Create `.env` with `DATABASE_URL`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL`. In production also set `NEXT_PUBLIC_SITE_URL` (for example `https://faunaheaven.dhil.xyz`). Canonical URLs, social previews and the sitemap use it, and it falls back to `BETTER_AUTH_URL`.
+2. Install dependencies with `npm install` (or `bun install`).
+3. Apply the schema and seed data:
 
-```bash
-npx prisma migrate dev
-npx prisma db seed
-```
+    ```bash
+    npx prisma migrate dev
+    npx prisma db seed
+    ```
 
-4. Start the app:
+4. Start the app with `npm run dev`.
+5. Sign up, then make your account an admin:
 
-```bash
-npm run dev
-```
+    ```bash
+    npm run admin:grant -- you@example.com          # promote
+    npm run admin:grant -- you@example.com --revoke # demote
+    ```
+
+## Features
+
+| Area | What it does |
+| --- | --- |
+| Courses | Catalog, enrolment, module-by-module learning, one-time completion reward. |
+| Journal | Articles with a reading timer gate, then a server-graded quiz (rewarded once per article). |
+| EcoKuji | 1x / 10x spins against finite prize stock, weighted by rarity. Idempotent per request key. |
+| FaunaDex | Card collection; spare duplicates convert to coins (or can be gifted via the API). |
+| Daily | Daily login reward and daily missions that reset at midnight **WIB (Asia/Jakarta)**. |
+| Promo codes | Time-boxed codes with optional global redemption caps. |
+| Leaderboard | Most cards and most unique species. |
+| Admin | `/admin`: create, edit and delete every resource, plus an audit log. |
 
 ## Architecture
 
-- Public reads are rendered from server components and Prisma queries.
-- Auth uses Better Auth email/password sessions backed by the Prisma adapter.
-- Mutations live under `src/app/api` and validate inputs with Zod.
-- `src/lib/learning.ts` owns enrollment, module completion, course rewards, and quiz reward transactions.
-- Business state is stored in PostgreSQL. Only non-critical UI preferences may use browser storage.
+- **Reads** are server components querying Prisma directly. `getCurrentUser()` is cached per request.
+- **Mutations** live under `src/app/api`, validate input with Zod, and return `{ data }` or `{ error: { code, message, fieldErrors? } }` (see `src/lib/api.ts`).
+- **Header**: `<SiteNav />` (server) loads the user's name, coins and role. Client actions call `router.refresh()` to update it.
+- **Business state** is stored only in PostgreSQL. Browser storage holds only the theme preference.
 
-## Permissions
+### Coin and collection integrity
 
-Guests can browse the course catalog, public course details, journal articles, and FAQ. Authenticated users can enroll, learn, submit quizzes, earn coins, and edit their profile. Admin roles are present in the schema for the next milestone; the admin interface is intentionally deferred.
+All reward logic lives in `src/lib/gamification.ts` and `src/lib/learning.ts`:
 
-## Core flows
+- Every transaction that reads and then writes coins starts with `lockWallet()` (`src/lib/wallet.ts`), a `SELECT … FOR UPDATE` on the user's wallet. Concurrent requests from one user are serialised, so balance checks and "already claimed?" checks cannot race.
+- Shared limits use conditional updates: duplicate conversion and gifting only decrement when `quantity >= 2`; promo caps only increment while `redemptionCount < maxRedemptions`. Gacha stock is locked with `FOR UPDATE`.
+- Each coin change writes a `CoinTransaction` with a unique `(userId, type, referenceId)`, and each reward is paid at most once.
+- Pure rules (quiz reward, prize weighting, conversion values, daily amount) live in `src/lib/reward-rules.ts` and are unit tested. The EcoKuji chance dialog uses the same weighting function as the server.
+- "Today" is the Jakarta calendar day (`src/lib/dates.ts`).
 
-- Course completion is idempotent and awards the configured course reward once through `CourseReward` and `CoinTransaction` unique constraints.
-- Quiz scores are calculated from server-side answer keys. The client submits only selected option indexes.
-- Wallet updates and reward transactions run in Prisma transactions.
-- Seed data includes six courses, modules, journal articles, quizzes, categories, and FAQ content.
+### Admin
+
+Admin is config-driven. `src/lib/admin/resources.ts` describes each resource's fields and table columns (it is shared by client and server). `src/lib/admin/server.ts` maps each resource to its Prisma model and adds cross-field validation and data shaping.
+
+- `GET/POST /api/admin/[entity]`, `PATCH/DELETE /api/admin/[entity]/[id]`, and `GET /api/admin/options` for relation dropdowns.
+- Every endpoint calls `requireAdmin()`, and `/admin` pages redirect non-admins.
+- Every write is recorded in `AdminAuditLog`. Deleting something that is still referenced (for example a promo code that has been redeemed) returns a 409 with a hint to deactivate it instead.
+- To add a resource, add an entry to both files. The UI and API pick it up automatically.
+
+### Metadata and icons
+
+Site identity (name, description, brand colours, paw glyph) lives in `src/lib/site.ts`. The root layout sets the title template, Open Graph/Twitter cards and theme colours. Pages set their own titles, and courses and journal articles generate titles, descriptions and preview images from the database. Icons are file-based: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.tsx` and `app/opengraph-image.tsx` (generated share card), plus `manifest.ts`, `robots.ts` and `sitemap.ts`. Admin, profile and learning pages are `noindex`.
+
+### Theming
+
+Colours are semantic tokens defined in `src/app/globals.css` (`paper`, `surface`, `mint`, `ink`, `ink-soft`, `ink-muted`, `line`, `forest`, `forest-fg`, `coral`, `gold-*` …) and switch with the `.dark` class. Use `bg-surface text-ink`, not raw hex values. An inline script in the root layout applies the saved theme (or the OS preference) before first paint.
 
 ## Verification
 
 ```bash
 npm run typecheck
 npm run lint
+npm test
 npx prisma validate
 npm run build
 ```
-
-The current milestone includes the learner slice. EcoKuji, FaunaDex, daily missions, promo codes, and admin CRUD are prepared as the next milestone.

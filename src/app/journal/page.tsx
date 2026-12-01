@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "../../lib/prisma";
-import { MainNav } from "../../components/main-nav";
+import { SiteNav } from "../../components/site-nav";
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+    title: "Jurnal",
+    description:
+        "Catatan lapangan tentang satwa liar dan konservasi Indonesia, lengkap dengan kuis berhadiah koin.",
+    alternates: { canonical: "/journal" },
+};
+
 export default async function JournalPage() {
     const categoryLabels: Record<string, string> = {
         wildlife: "Satwa liar",
@@ -13,16 +21,16 @@ export default async function JournalPage() {
         orderBy: { createdAt: "desc" },
     });
     return (
-        <main className="min-h-screen bg-[#fffaf4] px-6 py-10 text-[#1e2925] lg:px-10">
-            <MainNav />
-            <header className="mx-auto max-w-6xl">
-                <Link href="/" className="font-bold text-[#1f7a5c]">
+        <main className="min-h-screen bg-paper text-ink">
+            <SiteNav />
+            <section className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
+                <Link href="/" className="font-bold text-forest-fg">
                     ← FaunaHeaven
                 </Link>
-                <p className="mt-20 text-xs font-bold tracking-[0.16em] text-[#e87552] uppercase">
+                <p className="mt-20 text-xs font-bold tracking-[0.16em] text-coral uppercase">
                     Jurnal FaunaHeaven
                 </p>
-                <h1 className="mt-3 max-w-2xl font-serif text-5xl text-[#18352a]">
+                <h1 className="mt-3 max-w-2xl font-serif text-5xl text-ink">
                     Catatan lapangan untuk dunia yang lebih ingin tahu.
                 </h1>
                 <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -30,7 +38,7 @@ export default async function JournalPage() {
                         <Link
                             key={journal.id}
                             href={`/journal/${journal.slug}`}
-                            className="group overflow-hidden rounded-[26px] border border-[#e5ece6] bg-white"
+                            className="group overflow-hidden rounded-[26px] border border-line bg-surface"
                         >
                             <img
                                 src={journal.imageUrl}
@@ -38,20 +46,20 @@ export default async function JournalPage() {
                                 className="aspect-[1.4] w-full object-cover transition group-hover:scale-105"
                             />
                             <div className="p-6">
-                                <p className="text-xs font-bold tracking-wider text-[#1f7a5c] uppercase">
+                                <p className="text-xs font-bold tracking-wider text-forest-fg uppercase">
                                     {categoryLabels[journal.category.toLowerCase()] ?? journal.category}
                                 </p>
-                                <h2 className="mt-2 text-xl font-bold text-[#244337]">
+                                <h2 className="mt-2 text-xl font-bold text-ink">
                                     {journal.title}
                                 </h2>
-                                <p className="mt-3 text-sm leading-6 text-[#75847b]">
+                                <p className="mt-3 text-sm leading-6 text-ink-muted">
                                     {journal.excerpt}
                                 </p>
                             </div>
                         </Link>
                     ))}
                 </div>
-            </header>
+            </section>
         </main>
     );
 }

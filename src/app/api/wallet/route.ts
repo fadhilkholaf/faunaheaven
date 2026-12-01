@@ -6,7 +6,7 @@ export async function GET() {
     const user = await getCurrentUser();
     if (!user)
         return NextResponse.json(
-            { error: { code: "UNAUTHORIZED", message: "Sign in required." } },
+            { error: { code: "UNAUTHORIZED", message: "Silakan masuk." } },
             { status: 401 },
         );
     const wallet = await prisma.wallet.findUnique({

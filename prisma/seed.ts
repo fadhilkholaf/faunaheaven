@@ -7,6 +7,12 @@ import {
     MissionType,
     PrizeRarity,
 } from "../generated/prisma/enums";
+import {
+    faunaJournalContent,
+    faunaJournalExcerpt,
+    faunaJournals,
+    iucnGuide,
+} from "./seed-data/fauna-journals";
 
 const adapter = new PrismaPg({
     connectionString: `${process.env.DATABASE_URL}`,
@@ -345,6 +351,42 @@ async function main() {
                 update: { question: questions[i] },
             });
     }
+    // Protected Indonesian fauna: one journal article + 5-question quiz each.
+    for (const entry of faunaJournals) {
+        const content = faunaJournalContent(entry);
+        const words = content.split(/\s+/).length;
+        const data = {
+            slug: entry.slug,
+            title: entry.title,
+            excerpt: faunaJournalExcerpt(entry),
+            content,
+            imageUrl: image(entry.photo),
+            category: JournalCategory.WILDLIFE,
+            readingMin: Math.max(2, Math.ceil(words / 200)),
+        };
+        const saved = await prisma.journal.upsert({
+            where: { slug: entry.slug },
+            create: { id: `journal-${entry.slug}`, ...data },
+            update: data,
+        });
+        for (const [index, item] of entry.questions.entries()) {
+            const question = {
+                question: item.question,
+                options: item.options,
+                answerIndex: item.answer,
+            };
+            await prisma.quizQuestion.upsert({
+                where: {
+                    journalId_position: {
+                        journalId: saved.id,
+                        position: index + 1,
+                    },
+                },
+                create: { journalId: saved.id, position: index + 1, ...question },
+                update: question,
+            });
+        }
+    }
     const faqs = [
         [
             "Mulai",
@@ -392,20 +434,23 @@ async function main() {
             "Bisa. Katalog, halaman belajar, koleksi, misi, dan EcoKuji dirancang untuk ponsel, tablet, dan desktop.",
         ],
     ] as const;
-    for (let i = 0; i < faqs.length; i++)
+    const faqRows: Array<readonly [string, string, string]> = [...faqs];
+    for (const [question, answer] of iucnGuide)
+        faqRows.push(["Status konservasi", question, answer]);
+    for (let i = 0; i < faqRows.length; i++)
         await prisma.fAQ.upsert({
             where: { id: `faq-${i + 1}` },
             create: {
                 id: `faq-${i + 1}`,
-                category: faqs[i][0],
-                question: faqs[i][1],
-                answer: faqs[i][2],
+                category: faqRows[i][0],
+                question: faqRows[i][1],
+                answer: faqRows[i][2],
                 position: i,
             },
             update: {
-                category: faqs[i][0],
-                question: faqs[i][1],
-                answer: faqs[i][2],
+                category: faqRows[i][0],
+                question: faqRows[i][1],
+                answer: faqRows[i][2],
                 position: i,
             },
         });

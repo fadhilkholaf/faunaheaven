@@ -21,19 +21,19 @@ export function handleRouteError(error: unknown) {
     if (error instanceof Error && error.message === "UNAUTHORIZED")
         return errorResponse(
             "UNAUTHORIZED",
-            "Please sign in to continue.",
+            "Silakan masuk untuk melanjutkan.",
             401,
         );
     if (error instanceof Error && error.message === "FORBIDDEN")
         return errorResponse(
             "FORBIDDEN",
-            "You do not have permission to do that.",
+            "Kamu tidak memiliki izin untuk melakukan itu.",
             403,
         );
     console.error(error);
     return errorResponse(
         "INTERNAL_ERROR",
-        "Something went wrong. Please try again.",
+        "Terjadi kesalahan. Silakan coba lagi.",
         500,
     );
 }
