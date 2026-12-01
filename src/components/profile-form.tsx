@@ -22,7 +22,7 @@ export function ProfileForm({
         if (response.ok) router.refresh();
     }
     return (
-        <div className="mt-8 rounded-[24px] border border-line bg-surface p-6">
+        <div className="mt-8 max-w-3xl rounded-[24px] border border-line bg-surface p-6">
             <h2 className="text-lg font-bold text-ink">
                 Ubah profilmu
             </h2>

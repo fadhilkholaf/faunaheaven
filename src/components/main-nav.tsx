@@ -73,7 +73,7 @@ export function MainNav({ userName, coins, isAdmin }: MainNavProps) {
     return (
         <header className="sticky top-0 z-40 border-b border-line bg-paper/90 shadow-[0_4px_20px_rgba(31,66,48,.04)] backdrop-blur-xl">
             <nav
-                className="mx-auto flex max-w-7xl items-center gap-5 px-5 py-3.5 lg:px-8"
+                className="flex items-center gap-5 px-5 py-3.5 lg:px-8"
                 aria-label="Navigasi utama"
             >
                 <Link

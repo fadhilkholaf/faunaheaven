@@ -52,7 +52,7 @@ export default async function EcoKujiPage({
     return (
         <main className="min-h-screen bg-paper text-ink">
             <SiteNav />
-            <section className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
+            <section className="px-6 py-10 lg:px-10">
                 <Link href="/" className="font-bold text-forest-fg">
                     ← FaunaHeaven
                 </Link>
@@ -99,7 +99,7 @@ export default async function EcoKujiPage({
                             })}
                         </nav>
                         <article className="overflow-hidden rounded-[28px] border border-line bg-surface">
-                            <div className="relative aspect-[16/9] bg-mint">
+                            <div className="relative aspect-[16/9] bg-mint xl:aspect-[21/9]">
                                 <img
                                     src={active.imageUrl}
                                     alt={`Banner ${active.title}`}

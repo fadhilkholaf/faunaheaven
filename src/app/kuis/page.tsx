@@ -46,7 +46,7 @@ export default async function KuisPage() {
     return (
         <main className="min-h-screen bg-paper text-ink">
             <SiteNav />
-            <section className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
+            <section className="px-6 py-10 lg:px-10">
                 <Link href="/" className="font-bold text-forest-fg">
                     ← FaunaHeaven
                 </Link>
@@ -61,7 +61,7 @@ export default async function KuisPage() {
                     Baca materinya terlebih dahulu, lalu kumpulkan koin dari
                     jawaban yang benar.
                 </p>
-                <div className="mt-12 grid gap-6 md:grid-cols-3">
+                <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
                     {quizzes.map((quiz) => {
                         const result = results.get(quiz.id);
                         return (

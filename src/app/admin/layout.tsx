@@ -32,7 +32,7 @@ export default async function AdminLayout({
     return (
         <main className="min-h-screen bg-paper text-ink">
             <SiteNav />
-            <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-8 md:flex-row md:gap-8 lg:px-10">
+            <div className="flex flex-col gap-6 px-6 py-8 md:flex-row md:gap-8 lg:px-10">
                 <aside className="md:w-52 md:shrink-0">
                     <nav
                         aria-label="Navigasi admin"

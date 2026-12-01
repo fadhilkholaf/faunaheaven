@@ -35,7 +35,7 @@ export default async function FaunaDexPage() {
     return (
         <main className="min-h-screen bg-paper text-ink">
             <SiteNav />
-            <section className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
+            <section className="px-6 py-10 lg:px-10">
                 <Link href="/" className="font-bold text-forest-fg">
                     ← FaunaHeaven
                 </Link>
@@ -57,7 +57,7 @@ export default async function FaunaDexPage() {
                         </p>
                     </div>
                 </div>
-                <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                     {entries.map((entry) => {
                         const quantity = entry.collections[0]?.quantity ?? 0;
                         return (

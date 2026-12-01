@@ -27,7 +27,7 @@ export default async function HomePage() {
             <SiteNav />
             <section
                 id="top"
-                className="mx-auto grid max-w-7xl items-center gap-12 px-6 pt-10 pb-20 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pt-20 lg:pb-24"
+                className="grid items-center gap-12 px-6 pt-10 pb-20 lg:grid-cols-[1fr_.9fr] lg:px-10 lg:pt-20 lg:pb-24"
             >
                 <div className="max-w-xl">
                     <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-bold tracking-[0.14em] text-forest-fg uppercase">
@@ -97,7 +97,7 @@ export default async function HomePage() {
             </section>
             <section
                 id="materi"
-                className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-20 lg:px-10 lg:pb-28"
+                className="scroll-mt-24 px-6 pb-20 lg:px-10 lg:pb-28"
             >
                 <p className="mb-3 text-xs font-bold tracking-[0.18em] text-forest-fg uppercase">
                     Pelajari kehidupan di sekitar kita
@@ -108,7 +108,7 @@ export default async function HomePage() {
                 <MateriCatalog items={materi} />
             </section>
             <section className="border-y border-line bg-surface/65 px-6 py-20 lg:px-10">
-                <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-3">
+                <div className="grid gap-5 md:grid-cols-3">
                     <div className="rounded-[28px] bg-mint p-7">
                         <PawPrint className="mb-6 text-forest-fg" />
                         <h2 className="text-xl font-bold text-ink">
@@ -139,7 +139,7 @@ export default async function HomePage() {
                 </div>
             </section>
             <footer className="px-6 py-10 lg:px-10">
-                <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 text-sm text-ink-muted sm:flex-row">
+                <div className="flex flex-col justify-between gap-4 text-sm text-ink-muted sm:flex-row">
                     <span className="font-bold text-ink">
                         FaunaHeaven
                     </span>

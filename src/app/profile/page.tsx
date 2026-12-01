@@ -57,7 +57,7 @@ export default async function ProfilePage() {
     return (
         <main className="min-h-screen bg-paper text-ink">
             <SiteNav />
-            <section className="mx-auto max-w-5xl px-6 py-10 lg:px-10">
+            <section className="px-6 py-10 lg:px-10">
                 <Link href="/" className="font-bold text-forest-fg">
                     ← FaunaHeaven
                 </Link>
