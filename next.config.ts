@@ -1,10 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-    /* config options here */
-    experimental: {
-        agentFeedback: true,
-    },
+    // Don't let `next dev` write AGENTS.md (agent hints / feedback prompts).
+    agentRules: false,
     cacheComponents: false,
     partialPrefetching: false,
     reactCompiler: true,
