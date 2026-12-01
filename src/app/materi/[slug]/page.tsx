@@ -7,6 +7,7 @@ import { prisma } from "../../../lib/prisma";
 import { getCurrentUser } from "../../../lib/server-auth";
 import { materiBlocks, materiGroup } from "../../../lib/materi";
 import { SiteNav } from "../../../components/site-nav";
+import { FaunaIcon } from "../../../components/fauna-icon";
 import { ReadingTimer } from "../../../components/reading-timer";
 
 export const dynamic = "force-dynamic";
@@ -74,9 +75,12 @@ export default async function MateriDetail({
                 <p className="mt-10 text-xs font-bold tracking-[0.16em] text-coral uppercase">
                     {group.icon} {group.label} · {materi.readingMin} menit baca
                 </p>
-                <h1 className="mt-3 font-serif text-5xl leading-tight text-ink">
-                    {materi.title}
-                </h1>
+                <div className="mt-3 flex items-center gap-4">
+                    <FaunaIcon src={materi.iconUrl} className="size-16" />
+                    <h1 className="font-serif text-5xl leading-tight text-ink">
+                        {materi.title}
+                    </h1>
+                </div>
                 <div className="mt-10 space-y-6 text-lg leading-9 text-ink-soft">
                     {materiBlocks(materi.content).map((block, index) => {
                         if (block.kind === "facts")
@@ -150,7 +154,7 @@ export default async function MateriDetail({
                         {attempt ? (
                             <Link
                                 href={`/kuis/${materi.slug}`}
-                                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-bold text-white"
+                                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-bold text-on-coral"
                             >
                                 <CheckCircle2 size={16} /> Lihat hasil
                             </Link>

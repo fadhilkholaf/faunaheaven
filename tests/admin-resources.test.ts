@@ -76,3 +76,12 @@ test("quiz questions need at least two options", () => {
     assert.equal(schema.safeParse({ options: ["Hanya satu"] }).success, false);
     assert.equal(schema.safeParse({ options: ["Ya", "Tidak"] }).success, true);
 });
+
+test("image fields accept https URLs and /public paths, nothing else", () => {
+    const schema = adminSchema(getAdminResource("journal")!, "update");
+    assert.equal(schema.safeParse({ imageUrl: "https://example.com/a.jpg" }).success, true);
+    assert.equal(schema.safeParse({ imageUrl: "/cover/ikan/wader%20goa.jpeg" }).success, true);
+    assert.equal(schema.safeParse({ imageUrl: "javascript:alert(1)" }).success, false);
+    assert.equal(schema.safeParse({ imageUrl: "//evil.example/a.jpg" }).success, false);
+    assert.equal(schema.safeParse({ iconUrl: null }).success, true);
+});

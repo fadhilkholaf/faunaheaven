@@ -165,7 +165,10 @@ model Journal {
   group String @default("Umum")
   excerpt String
   content String
+  /// Cover image (materi and kuis pages, cards).
   imageUrl String
+  /// Small round thumbnail of the animal.
+  iconUrl String?
   category JournalCategory
   readingMin Int @default(3)
   questions QuizQuestion[]

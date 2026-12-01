@@ -284,6 +284,7 @@ export default async function AdminPage({
                     <BarList
                         items={overview.topQuizzes.map((item) => ({
                             label: item.label,
+                            icon: item.icon,
                             value: item.value,
                             detail: `Rata-rata skor ${item.averageScore.toFixed(1)}/${Math.round(item.averageTotal)}`,
                         }))}

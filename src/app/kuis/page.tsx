@@ -4,6 +4,7 @@ import { CheckCircle2 } from "lucide-react";
 import { prisma } from "../../lib/prisma";
 import { getCurrentUser } from "../../lib/server-auth";
 import { SiteNav } from "../../components/site-nav";
+import { FaunaIcon } from "../../components/fauna-icon";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,7 @@ export default async function KuisPage() {
                 title: true,
                 excerpt: true,
                 imageUrl: true,
+                iconUrl: true,
                 _count: { select: { questions: true } },
             },
         }),
@@ -73,7 +75,11 @@ export default async function KuisPage() {
                                     alt={quiz.title}
                                     className="aspect-[1.4] w-full object-cover transition group-hover:scale-105"
                                 />
-                                <div className="flex flex-1 flex-col p-6">
+                                <div className="relative flex flex-1 flex-col p-6">
+                                    <FaunaIcon
+                                        src={quiz.iconUrl}
+                                        className="-mt-13 mb-2 size-14"
+                                    />
                                     <p className="text-xs font-bold tracking-wider text-forest-fg uppercase">
                                         {quiz._count.questions} soal
                                     </p>

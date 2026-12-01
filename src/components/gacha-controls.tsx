@@ -97,7 +97,7 @@ export function GachaControls({
                 <button
                     disabled={busy}
                     onClick={() => spin(10)}
-                    className="flex-1 rounded-full bg-coral px-6 py-3 text-sm font-bold text-white disabled:opacity-50 sm:flex-none"
+                    className="flex-1 rounded-full bg-coral px-6 py-3 text-sm font-bold text-on-coral disabled:opacity-50 sm:flex-none"
                 >
                     Tarik 10x · {tenSpinCost} koin
                 </button>
@@ -112,7 +112,7 @@ export function GachaControls({
             )}
             {showResults && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-[#17362b]/70 p-5 backdrop-blur-sm"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-[#101c17]/70 p-5 backdrop-blur-sm"
                     role="dialog"
                     aria-modal="true"
                     aria-label="Hasil tarikan EcoKuji"
@@ -196,7 +196,7 @@ export function GachaControls({
                                         type="button"
                                         disabled={Boolean(converting) || !draws.some((draw) => draw.isDuplicate)}
                                         onClick={convertDuplicates}
-                                        className="w-full rounded-full bg-coral px-5 py-3 text-sm font-bold text-white disabled:opacity-50"
+                                        className="w-full rounded-full bg-coral px-5 py-3 text-sm font-bold text-on-coral disabled:opacity-50"
                                     >
                                         {converting === "all" ? "Menukar..." : "Tukar duplikat"}
                                     </button>

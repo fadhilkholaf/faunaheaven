@@ -21,7 +21,11 @@ export function ThemeToggle() {
     const dark = useSyncExternalStore(subscribe, isDark, () => false);
     function toggle() {
         const next = !dark;
-        document.documentElement.classList.toggle("dark", next);
+        const root = document.documentElement;
+        // Fade colours for this one switch only (see .theme-transition).
+        root.classList.add("theme-transition");
+        root.classList.toggle("dark", next);
+        window.setTimeout(() => root.classList.remove("theme-transition"), 350);
         try {
             localStorage.setItem(STORAGE_KEY, next ? "dark" : "light");
         } catch {

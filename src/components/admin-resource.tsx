@@ -112,6 +112,8 @@ function toPayload(resource: AdminResourceConfig, values: FormValues) {
                 .split("\n")
                 .map((line) => line.trim())
                 .filter(Boolean);
+        else if (field.nullable && String(value).trim() === "")
+            payload[field.name] = null;
         else payload[field.name] = String(value);
     }
     return payload;
@@ -619,7 +621,7 @@ export function AdminResource({ resourceKey }: { resourceKey: string }) {
                             type="button"
                             disabled={deleteBusy}
                             onClick={confirmDelete}
-                            className="rounded-full bg-coral px-5 py-2.5 text-sm font-bold text-white disabled:opacity-60"
+                            className="rounded-full bg-coral px-5 py-2.5 text-sm font-bold text-on-coral disabled:opacity-60"
                         >
                             {deleteBusy ? "Menghapus..." : "Hapus"}
                         </button>

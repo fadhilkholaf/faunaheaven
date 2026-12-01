@@ -44,7 +44,7 @@ export default async function HomePage() {
                     <div className="mt-9 flex flex-wrap gap-3">
                         <a
                             href="#materi"
-                            className="group inline-flex items-center gap-3 rounded-full bg-coral px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-coral/20"
+                            className="group inline-flex items-center gap-3 rounded-full bg-coral px-6 py-3.5 text-sm font-bold text-on-coral shadow-lg shadow-coral/20"
                         >
                             Mulai belajar{" "}
                             <ArrowRight
@@ -70,7 +70,7 @@ export default async function HomePage() {
                 </div>
                 <div className="relative mx-auto h-[470px] w-full max-w-[550px] lg:h-[570px]">
                     <div className="absolute inset-x-5 top-3 bottom-0 rotate-3 rounded-[45%_45%_24%_24%] bg-mint" />
-                    <div className="absolute inset-x-0 top-0 bottom-5 overflow-hidden rounded-[35%_45%_24%_24%] bg-[#f3c3a7]">
+                    <div className="absolute inset-x-0 top-0 bottom-5 overflow-hidden rounded-[35%_45%_24%_24%] bg-[#e6cfb5]">
                         <img
                             src="https://upload.wikimedia.org/wikipedia/commons/6/64/Cendrawasih.jpg"
                             alt="Burung cendrawasih"
@@ -89,7 +89,7 @@ export default async function HomePage() {
                         <p className="text-sm font-bold">
                             Belajar. Jelajah. Lindungi.
                         </p>
-                        <p className="mt-1 text-xs text-[#cae5d6]">
+                        <p className="mt-1 text-xs text-white/80">
                             Rasa ingin tahumu berarti
                         </p>
                     </div>

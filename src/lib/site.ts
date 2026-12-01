@@ -7,10 +7,10 @@ export const site = {
         "Belajar mengenal satwa dilindungi Indonesia lewat materi singkat dan kuis berhadiah koin. Kumpulkan kartu FaunaDex lewat EcoKuji.",
     locale: "id_ID",
     colors: {
-        forest: "#1f7a5c",
-        coral: "#e87552",
-        paper: "#fffaf4",
-        paperDark: "#0f211b",
+        forest: "#1b4332",
+        coral: "#bc8a5f",
+        paper: "#f8f7f0",
+        paperDark: "#101c17",
     },
 };
 

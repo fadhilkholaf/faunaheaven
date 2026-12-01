@@ -12,15 +12,13 @@ import {
     faunaJournals,
     iucnGuide,
 } from "./seed-data/fauna-journals";
-import { kujiBoxes, kujiDescription } from "./seed-data/ecokuji";
+import { kujiBoxes, kujiDescription, legacyKuji } from "./seed-data/ecokuji";
+import { faunaImages, publicUrl } from "./seed-data/fauna-images";
 
 const adapter = new PrismaPg({
     connectionString: `${process.env.DATABASE_URL}`,
 });
 const prisma = new PrismaClient({ adapter });
-
-const image = (id: string) =>
-    `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=85`;
 
 /** Removes content from earlier versions of the seed. Safe to re-run. */
 async function removeLegacyContent() {
@@ -84,6 +82,20 @@ async function removeLegacyContent() {
         where: { faunaEntryId: { in: oldFauna } },
     });
     await prisma.faunaEntry.deleteMany({ where: { id: { in: oldFauna } } });
+    // The first ticket-box version (36 animals from the original web app);
+    // FaunaDex now uses the 25 materi animals.
+    await prisma.gachaDraw.deleteMany({
+        where: { banner: { slug: { in: legacyKuji.banners } } },
+    });
+    await prisma.gachaBanner.deleteMany({
+        where: { slug: { in: legacyKuji.banners } },
+    });
+    await prisma.collectionTransaction.deleteMany({
+        where: { faunaEntryId: { in: legacyKuji.fauna } },
+    });
+    await prisma.faunaEntry.deleteMany({
+        where: { id: { in: legacyKuji.fauna } },
+    });
     // Course missions (courses were replaced by materi).
     await prisma.dailyMission.deleteMany({
         where: {
@@ -103,7 +115,8 @@ async function seedMateriAndKuis() {
             group: entry.group,
             excerpt: faunaJournalExcerpt(entry),
             content,
-            imageUrl: image(entry.photo),
+            imageUrl: publicUrl(faunaImages[entry.slug].cover),
+            iconUrl: publicUrl(faunaImages[entry.slug].icon),
             category: JournalCategory.WILDLIFE,
             readingMin: Math.max(2, Math.ceil(words / 200)),
         };
@@ -152,7 +165,7 @@ async function seedFaq() {
         [
             "EcoKuji",
             "Bagaimana cara kerja EcoKuji?",
-            "Setiap box EcoKuji berisi 40 tiket dengan tingkat N, R, SR, SSR, dan UR. Semua tiket yang tersisa punya peluang yang sama, jadi peluang sebuah hadiah adalah sisa tiketnya dibagi seluruh tiket yang tersisa.",
+            "Ada lima box EcoKuji, satu per kelompok satwa. Setiap box berisi 40 tiket dengan tingkat N, SR, SSR, dan UR. Semua tiket yang tersisa punya peluang yang sama, jadi peluang sebuah hadiah adalah sisa tiketnya dibagi seluruh tiket yang tersisa.",
         ],
         [
             "EcoKuji",
@@ -215,7 +228,7 @@ async function seedEcoKuji() {
             category: box.category,
             title: box.title,
             description: box.description,
-            imageUrl: image(box.photo),
+            imageUrl: publicUrl(box.image),
             spinCost: 25,
             tenSpinCost: 200,
         };
@@ -230,7 +243,7 @@ async function seedEcoKuji() {
                 name: animal.name,
                 scientificName: animal.scientificName,
                 description: kujiDescription(animal),
-                imageUrl: image(box.photo),
+                imageUrl: publicUrl(animal.image),
                 habitat: animal.habitat,
                 rarity,
             };

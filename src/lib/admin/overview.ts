@@ -140,9 +140,9 @@ export async function getOverview(range: OverviewRange) {
         (
             await prisma.journal.findMany({
                 where: { id: { in: topQuizzes.map((row) => row.journalId) } },
-                select: { id: true, title: true },
+                select: { id: true, title: true, iconUrl: true },
             })
-        ).map((row) => [row.id, row.title]),
+        ).map((row) => [row.id, row]),
     );
     const rounds = new Map(lastOnes.map((row) => [row.bannerId, row._count._all]));
     const maxScore = Math.max(5, ...scores.map((row) => row.score));
@@ -175,7 +175,8 @@ export async function getOverview(range: OverviewRange) {
                 .sort((a, b) => b.value - a.value),
         },
         topQuizzes: topQuizzes.map((row) => ({
-            label: titles.get(row.journalId) ?? "(dihapus)",
+            label: titles.get(row.journalId)?.title ?? "(dihapus)",
+            icon: titles.get(row.journalId)?.iconUrl ?? null,
             value: row._count._all,
             averageScore: row._avg.score ?? 0,
             averageTotal: row._avg.total ?? 0,

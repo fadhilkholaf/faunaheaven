@@ -29,7 +29,7 @@ Built with Next.js 16 (App Router), React 19, TypeScript, PostgreSQL, Prisma 7, 
 | --- | --- |
 | Materi | `/materi`: one reading page per animal (facts, story, fun fact, recap), filterable by animal class. |
 | Kuis | `/kuis`: a server-graded 5-question quiz per materi, rewarded once. Materi and kuis share a slug and a `Journal` row. |
-| EcoKuji | One ticket box per animal class (40 tickets: UR 2, SSR 4, SR 8, R 12, N 14). Each remaining ticket is equally likely. Whoever draws the final ticket also wins the box's MUR "Last One" prize, then the box refills. 1x / 10x pulls, idempotent per request key. |
+| EcoKuji | One ticket box per animal class, built from the 25 materi animals (40 tickets: UR 2, SSR 6, SR 12, N 20); card art is each animal's `/public/icon` image and FaunaDex cards link to their materi. Each remaining ticket is equally likely. Whoever draws the final ticket also wins the box's MUR "Last One" prize, then the box refills. 1x / 10x pulls, idempotent per request key. |
 | FaunaDex | Card collection; spare duplicates convert to coins (or can be gifted via the API). |
 | Daily | Daily login reward and daily missions that reset at midnight **WIB (Asia/Jakarta)**. |
 | Promo codes | Time-boxed codes with optional global redemption caps. |

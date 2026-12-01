@@ -19,13 +19,16 @@ export const metadata: Metadata = {
 export default async function FaunaDexPage() {
     const user = await getCurrentUser();
     if (!user) redirect("/login");
-    const [entries, wallet] = await Promise.all([
+    const [entries, wallet, materi] = await Promise.all([
         prisma.faunaEntry.findMany({
             orderBy: { createdAt: "asc" },
             include: { collections: { where: { userId: user.id } } },
         }),
         prisma.wallet.findUnique({ where: { userId: user.id } }),
+        prisma.journal.findMany({ select: { slug: true } }),
     ]);
+    // Cards share their slug with the animal's materi page.
+    const materiSlugs = new Set(materi.map((item) => item.slug));
     const unlocked = entries.filter(
         (entry) => entry.collections[0]?.quantity,
     ).length;
@@ -90,7 +93,15 @@ export default async function FaunaDexPage() {
                                             faunaEntryId={entry.id}
                                         />
                                     )}
-                                    <FaunaDetailDialog entry={entry} quantity={quantity} />
+                                    <FaunaDetailDialog
+                                        entry={entry}
+                                        quantity={quantity}
+                                        materiHref={
+                                            materiSlugs.has(entry.slug)
+                                                ? `/materi/${entry.slug}`
+                                                : undefined
+                                        }
+                                    />
                                 </div>
                             </article>
                         );

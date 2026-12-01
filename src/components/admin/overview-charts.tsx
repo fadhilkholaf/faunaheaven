@@ -245,7 +245,12 @@ export function TrendChart({
     );
 }
 
-export type BarItem = { label: string; value: number; detail?: string };
+export type BarItem = {
+    label: string;
+    value: number;
+    detail?: string;
+    icon?: string | null;
+};
 
 /** Ranked horizontal bars, one series: value at the tip, detail on hover/focus. */
 export function BarList({
@@ -273,8 +278,17 @@ export function BarList({
                     onBlur={() => setActive(null)}
                     className="relative grid grid-cols-[minmax(0,9rem)_1fr] items-center gap-3 rounded-lg py-0.5 outline-none focus-visible:ring-2 focus-visible:ring-forest sm:grid-cols-[minmax(0,12rem)_1fr]"
                 >
-                    <span className="truncate text-sm text-ink" title={item.label}>
-                        {item.label}
+                    <span className="flex min-w-0 items-center gap-2">
+                        {item.icon && (
+                            <img
+                                src={item.icon}
+                                alt=""
+                                className="size-6 shrink-0 rounded-full object-cover"
+                            />
+                        )}
+                        <span className="truncate text-sm text-ink" title={item.label}>
+                            {item.label}
+                        </span>
                     </span>
                     <span className="flex items-center gap-2">
                         <span

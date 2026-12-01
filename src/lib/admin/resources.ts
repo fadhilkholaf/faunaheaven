@@ -67,6 +67,7 @@ const imageUrl: AdminField = {
     label: "URL gambar",
     type: "url",
     wide: true,
+    help: "Alamat https://… atau file di folder public, mis. /cover/burung/jalak%20putih%20cover.jpg",
 };
 
 export const adminResources: AdminResourceConfig[] = [
@@ -113,6 +114,14 @@ export const adminResources: AdminResourceConfig[] = [
                 type: "text",
                 max: 60,
                 help: "Contoh: Aves, Reptil, Pisces, Amfibi, Invertebrata.",
+            },
+            {
+                name: "iconUrl",
+                label: "URL ikon",
+                type: "url",
+                wide: true,
+                nullable: true,
+                help: "Gambar kecil bulat satwa, mis. /icon/burung/jalak%20putih.webp. Boleh kosong.",
             },
             {
                 name: "category",
@@ -470,8 +479,20 @@ function fieldSchema(field: AdminField): z.ZodType {
             return z.string().trim().min(1).max(field.max ?? 300);
         case "textarea":
             return z.string().trim().min(1).max(field.max ?? 10000);
-        case "url":
-            return z.string().trim().url().max(2000);
+        case "url": {
+            // Absolute http(s) URLs, or a file served from /public ("/cover/…").
+            const schema = z
+                .string()
+                .trim()
+                .max(2000)
+                .refine(
+                    (value) =>
+                        /^\/(?!\/)\S+$/.test(value) ||
+                        /^https?:\/\/\S+$/i.test(value),
+                    "Gunakan alamat https://… atau path yang diawali /.",
+                );
+            return field.nullable ? schema.nullable() : schema;
+        }
         case "slug":
             return z
                 .string()

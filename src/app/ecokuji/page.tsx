@@ -18,12 +18,11 @@ export const metadata: Metadata = {
 };
 
 const boxIcons: Record<string, string> = {
-    "kuji-mamalia": "🐅",
-    "kuji-aves": "🦅",
-    "kuji-reptilia": "🦎",
-    "kuji-pisces": "🦈",
-    "kuji-amphibia": "🐸",
-    "kuji-invertebrata": "🦋",
+    "box-aves": "🦅",
+    "box-reptil": "🦎",
+    "box-pisces": "🦈",
+    "box-amfibi": "🐸",
+    "box-invertebrata": "🦋",
 };
 
 export default async function EcoKujiPage({

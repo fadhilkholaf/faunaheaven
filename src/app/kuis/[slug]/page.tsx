@@ -7,6 +7,7 @@ import { prisma } from "../../../lib/prisma";
 import { QuizCard } from "../../../components/quiz-card";
 import { getCurrentUser } from "../../../lib/server-auth";
 import { SiteNav } from "../../../components/site-nav";
+import { FaunaIcon } from "../../../components/fauna-icon";
 import { ReadingGate } from "../../../components/reading-timer";
 
 export const dynamic = "force-dynamic";
@@ -75,9 +76,12 @@ export default async function KuisDetail({
                 <p className="text-coral mt-10 text-xs font-bold tracking-[0.16em] uppercase">
                     Kuis · {questions.length} soal
                 </p>
-                <h1 className="text-ink mt-3 font-serif text-5xl leading-tight">
-                    {quiz.title}
-                </h1>
+                <div className="mt-3 flex items-center gap-4">
+                    <FaunaIcon src={quiz.iconUrl} className="size-16" />
+                    <h1 className="font-serif text-5xl leading-tight text-ink">
+                        {quiz.title}
+                    </h1>
+                </div>
                 <p className="text-ink-muted mt-6 text-xl leading-8">
                     {quiz.excerpt}
                 </p>

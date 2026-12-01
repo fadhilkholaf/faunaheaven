@@ -17,6 +17,7 @@
     --color-forest: var(--fh-forest);
     --color-forest-fg: var(--fh-forest-fg);
     --color-coral: var(--fh-coral);
+    --color-on-coral: var(--fh-on-coral);
     --color-coral-soft: var(--fh-coral-soft);
     --color-coral-fg: var(--fh-coral-fg);
     --color-gold-soft: var(--fh-gold-soft);
@@ -95,19 +96,21 @@
 }
 
 :root {
-    --fh-paper: #fffaf4;
-    --fh-surface: #ffffff;
-    --fh-mint: #e3f2e8;
-    --fh-ink: #18352a;
-    --fh-ink-soft: #52605a;
-    --fh-ink-muted: #6c7b73;
-    --fh-line: #e5ece6;
-    --fh-line-strong: #d1ddd5;
-    --fh-forest: #1f7a5c;
-    --fh-forest-fg: #1f7a5c;
-    --fh-coral: #e87552;
-    --fh-coral-soft: #fff0e9;
-    --fh-coral-fg: #b54d32;
+    /* Modern Nature / Eco Wildlife — light. */
+    --fh-paper: #f8f7f0; /* warm cream */
+    --fh-surface: #ffffff; /* soft white */
+    --fh-mint: #e8ecdf; /* sage green tint */
+    --fh-ink: #26332b; /* dark charcoal */
+    --fh-ink-soft: #45524a;
+    --fh-ink-muted: #6b736b; /* muted gray, deepened from #788078 for 4.5:1 */
+    --fh-line: #e6e8dc;
+    --fh-line-strong: #a3b18a; /* sage green */
+    --fh-forest: #1b4332; /* forest green */
+    --fh-forest-fg: #1b4332;
+    --fh-coral: #966740; /* earthy brown #bc8a5f, deepened for 4.5:1 text */
+    --fh-on-coral: #ffffff;
+    --fh-coral-soft: #f3e9dd; /* earthy brown tint */
+    --fh-coral-fg: #8a5a33;
     --fh-gold-soft: #fff3ce;
     --fh-gold-line: #f0d99a;
     --fh-gold-fg: #8c6a1a;
@@ -176,19 +179,21 @@
 }
 
 .dark {
-    --fh-paper: #0f211b;
-    --fh-surface: #172d25;
-    --fh-mint: #1d3d30;
-    --fh-ink: #e7f1eb;
-    --fh-ink-soft: #c6d6cd;
-    --fh-ink-muted: #9fb5a9;
-    --fh-line: #29483b;
-    --fh-line-strong: #3a5f4e;
-    --fh-forest: #23835f;
-    --fh-forest-fg: #8ed1ae;
-    --fh-coral: #e87552;
-    --fh-coral-soft: #3a241c;
-    --fh-coral-fg: #f3a387;
+    /* Modern Nature / Eco Wildlife — dark. */
+    --fh-paper: #101c17; /* deep charcoal green */
+    --fh-surface: #1b2922; /* dark olive */
+    --fh-mint: #23362d; /* moss green tint */
+    --fh-ink: #f1f3ec; /* soft white */
+    --fh-ink-soft: #d3d9cf;
+    --fh-ink-muted: #aab7a8; /* sage gray */
+    --fh-line: #2b3d34;
+    --fh-line-strong: #52796f; /* moss green */
+    --fh-forest: #2d6a4f; /* deep forest green */
+    --fh-forest-fg: #95c9a8; /* readable green text on dark */
+    --fh-coral: #d4a373; /* muted gold */
+    --fh-on-coral: #101c17;
+    --fh-coral-soft: #33291f;
+    --fh-coral-fg: #e2bb92;
     --fh-gold-soft: #3b321d;
     --fh-gold-line: #665324;
     --fh-gold-fg: #f4ca62;
@@ -304,4 +309,23 @@
 .ecokuji-card-in {
     opacity: 0;
     animation: ecokuji-card-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Applied by ThemeToggle for a moment while switching light/dark. */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+    transition:
+        background-color 300ms ease,
+        border-color 300ms ease,
+        color 300ms ease,
+        fill 300ms ease,
+        stroke 300ms ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    html.theme-transition,
+    html.theme-transition * {
+        transition: none !important;
+    }
 }

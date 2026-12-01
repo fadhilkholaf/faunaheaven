@@ -38,7 +38,7 @@ export function ReadingTimer({ slug }: { slug: string }) {
         return (
             <Link
                 href={`/kuis/${slug}`}
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-bold text-white"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-coral px-6 py-3 text-sm font-bold text-on-coral"
             >
                 Kerjakan kuis →
             </Link>

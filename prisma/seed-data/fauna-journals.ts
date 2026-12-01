@@ -19,21 +19,7 @@ export type FaunaJournal = {
     paragraphs: string[];
     funFact: string;
     recap: string;
-    /** Unsplash photo id (placeholder per animal group; replace via /admin). */
-    photo: string;
     questions: FaunaQuizQuestion[];
-};
-
-const PHOTO = {
-    bird: "photo-1444464666168-49d633b86797",
-    seaTurtle: "photo-1518467166778-b88f373ffec7",
-    river: "photo-1437482078695-73f5ca6c96e2",
-    lizard: "photo-1511497584788-876760111969",
-    ocean: "photo-1544551763-46a013bb70d5",
-    frog: "photo-1473448912268-2022ce9509d8",
-    reef: "photo-1546026423-cc4642628d2b",
-    coast: "photo-1500534623283-312aade485b7",
-    insect: "photo-1473973266408-ed4e27abdd47",
 };
 
 /** Guide to IUCN labels, seeded as FAQ entries: [question, answer]. */
@@ -77,7 +63,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Anak burungnya menetas dengan bulu lengkap dan bisa langsung terbang pendek tanpa perlu diajari induknya.",
         recap: "Berasal dari hutan pegunungan Papua dan Pulau Waigeo, maleo gunung berstatus Risiko Rendah sedangkan maleo waigeo Terancam Punah, dan keduanya dilindungi di Indonesia. Burung darat berkaki kuat ini menetaskan telurnya memakai panas alami tanah dan serasah hutan, sehingga anaknya menetas dengan bulu lengkap dan langsung mandiri bisa terbang pendek tanpa disuapi induk. Ancaman utamanya adalah kerusakan hutan pegunungan dan perburuan.",
-        photo: PHOTO.bird,
         questions: [
             {
                 question: "Dari wilayah manakah maleo gunung dan maleo waigeo berasal?",
@@ -121,7 +106,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Suara kepakan sayapnya saat terbang sangat keras dan berat, mirip suara baling-baling helikopter dari kejauhan.",
         recap: "Burung berparuh besar dengan struktur mirip tanduk (casque) ini berasal dari Sumatra, Kalimantan, dan Jawa, serta berstatus Rentan dan dilindungi. Saat bertelur, betina mengurung diri di lubang pohon tua yang ditutup lumpur dan disuapi pejantan lewat celah kecil, sembari berperan menyebarkan biji hutan. Kepakan sayapnya sangat keras mirip suara helikopter, dan populasinya terancam penebangan pohon tua serta perburuan.",
-        photo: PHOTO.bird,
         questions: [
             {
                 question: "Di pulau mana sajakah enggang cula dan enggang papan ditemukan di Indonesia?",
@@ -165,7 +149,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Burung ini termasuk satwa yang setia dan sering terlihat mencari makan berpasangan atau dalam kelompok kecil.",
         recap: "Jalak putih berasal dari Jawa, Madura, Bali, dan Lombok dengan status kelangkaan Kritis dan dilindungi negara. Burung berbulu putih bersih dengan ujung sayap hitam ini aktif di siang hari memakan serangga dan buah kecil, serta dikenal setia mencari makan berpasangan atau dalam kelompok kecil. Ancaman terbesarnya adalah perburuan liar untuk perdagangan ilegal dan menyempitnya habitat.",
-        photo: PHOTO.bird,
         questions: [
             {
                 question: "Apa status kelangkaan jalak putih menurut kategori IUCN?",
@@ -209,7 +192,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Namdur jantan rela menghias \"panggung\" kawinnya dengan buah beri, bunga, hingga benda berwarna cerah demi memikat betina.",
         recap: "Penghuni hutan pegunungan Papua ini berstatus Risiko Rendah secara global namun dilindungi ketat di Indonesia. Pejantannya terkenal memikat betina lewat kilau bulu, tarian akrobatik, serta kebiasaan namdur menghias \"panggung\" kawin dari ranting, bunga, dan buah beri warna-warni, sembari membantu menyebarkan biji hutan. Ancaman utamanya adalah kerusakan tutupan hutan dan perburuan bulu.",
-        photo: PHOTO.bird,
         questions: [
             {
                 question: "Dari wilayah mana astrapia cemerlang dan namdur jambul-emas berasal?",
@@ -253,7 +235,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Berbeda dari bebek biasa yang bersarang di tanah, mentok rimba justru sering bertelur di lubang pohon tinggi di dekat rawa.",
         recap: "Unggas air pemalu dari kawasan rawa berhutan di Sumatra ini berstatus Kritis dan dilindungi. Dijuluki \"hantu baik\" karena aktif diam-diam saat subuh, senja, atau malam hari, mentok rimba unik karena sering bertelur di lubang pohon tinggi dekat rawa. Pengeringan rawa, alih fungsi lahan basah, dan perburuan menjadi ancaman terbesarnya.",
-        photo: PHOTO.bird,
         questions: [
             {
                 question: "Di pulau manakah habitat asli mentok rimba di Indonesia berada?",
@@ -299,7 +280,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Ia bisa bernapas di bawah permukaan air hanya dengan menyembulkan ujung moncongnya ke atas seperti snorkel.",
         recap: "Berasal dari perairan tawar dan payau Papua bagian selatan, reptil berstatus Terancam Punah dan dilindungi ini memiliki hidung mirip moncong babi serta kaki depan mirip sirip penyu. Ia bernapas di bawah permukaan air dengan menyembulkan ujung moncongnya seperti snorkel, dan terancam oleh penangkapan liar serta rusaknya tepian sungai tempat bertelur.",
-        photo: PHOTO.river,
         questions: [
             {
                 question: "Di bagian wilayah Indonesia manakah labi-labi moncong babi hidup secara alami?",
@@ -343,7 +323,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Pada musim kawin, warna kepala dan leher pejantan bisa berubah mencolok untuk menarik perhatian betina.",
         recap: "Kura-kura sungai besar asal Sumatra dan Kalimantan ini berstatus Kritis dan dilindungi. Hidup di sungai besar hingga muara payau sebagai pemakan tumbuhan air, pejantannya mengalami perubahan warna mencolok pada kepala dan leher saat musim kawin. Pengambilan telur secara masif di tepi sungai dan penangkapan ilegal membuat populasinya di ujung tanduk.",
-        photo: PHOTO.river,
         questions: [
             {
                 question: "Di pulau mana sajakah biuku dan beluku dapat ditemukan?",
@@ -387,7 +366,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Induk betina selalu berusaha kembali bertelur ke kawasan pantai yang sama dengan tempat ia dulu menetas.",
         recap: "Penyu laut berkepala besar dengan karapas cokelat kemerahan ini menjelajahi perairan Indonesia, berstatus Rentan dan dilindungi. Induk betina selalu berusaha kembali bertelur ke pantai tempat ia dulu menetas, sementara ancaman utamanya adalah jaring nelayan, sampah plastik, pencurian telur, dan cahaya lampu pantai yang membuat tukik tersesat.",
-        photo: PHOTO.seaTurtle,
         questions: [
             {
                 question: "Apa ciri fisik yang membedakan penyu bromo dari penyu lainnya?",
@@ -431,7 +409,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Komodo bisa mencium bau mangsa atau bangkai dari jarak hingga 4–9 kilometer hanya dengan menjulurkan lidahnya yang bercabang untuk menangkap partikel bau di udara.",
         recap: "Kadal terbesar di dunia asal Nusa Tenggara Timur (Pulau Komodo, Rinca, Flores, Gili Motang, dan Padar) ini berstatus Terancam Punah dan dilindungi. Sebagai predator puncak di sabana, komodo dapat mencium bau mangsa dari jarak 4–9 kilometer lewat lidah bercabangnya, dan kini terancam oleh perubahan iklim serta berkurangnya hewan mangsa.",
-        photo: PHOTO.lizard,
         questions: [
             {
                 question: "Di provinsi manakah habitat alami komodo berada?",
@@ -475,7 +452,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Ketika kabur dari bahaya, soa payung bisa berdiri dan berlari kencang hanya menggunakan dua kaki belakangnya sambil membentangkan \"payung\" di lehernya.",
         recap: "Kadal unik penghuni hutan sabana Papua bagian selatan ini berstatus Risiko Rendah namun dilindungi di Indonesia. Saat terancam, ia membentangkan lipatan kulit di lehernya hingga tampak seperti payung besar dan mampu berlari kencang hanya dengan dua kaki belakangnya. Perburuan ilegal untuk dijadikan peliharaan eksotis menjadi ancaman utamanya.",
-        photo: PHOTO.lizard,
         questions: [
             {
                 question: "Dari wilayah Indonesia manakah soa payung berasal?",
@@ -521,7 +497,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Meski namanya ada kata \"shark\" (hiu), ikan ini sama sekali bukan hiu dan sifatnya justru sangat pemalu serta mudah kaget.",
         recap: "Ikan perenang aktif dari sungai-sungai besar Sumatra dan Kalimantan ini berstatus Rentan dan dilindungi. Berbadan perak ramping dengan tepian sirip hitam tegas, balashark sebenarnya bukan hiu dan bersifat sangat pemalu. Penurunan kualitas air sungai serta penangkapan berlebih untuk perdagangan ikan hias membuat populasinya di alam terancam.",
-        photo: PHOTO.river,
         questions: [
             {
                 question: "Di sungai pulau mana sajakah ikan balashark hidup secara alami?",
@@ -565,7 +540,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Karena hidup di kegelapan total, indra peraba dan penciumannya berkembang jauh lebih tajam untuk menggantikan fungsi penglihatan.",
         recap: "Ikan mungil penghuni perairan dalam sistem goa karst di Jawa (Gunungkidul dan sekitarnya) ini berstatus Rentan dan dilindungi. Hidup di kegelapan total tanpa sinar matahari, indra peraba dan penciumannya berkembang sangat tajam menggantikan fungsi mata. Kerusakan kawasan karst dan pencemaran air bawah tanah menjadi ancaman utamanya.",
-        photo: PHOTO.river,
         questions: [
             {
                 question: "Di ekosistem seperti apa wader goa menghabiskan seluruh hidupnya?",
@@ -609,7 +583,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Moncong bergeriginya dipenuhi sensor listrik yang bisa mendeteksi detak jantung mangsa yang bersembunyi di balik pasir.",
         recap: "Penghuni perairan pesisir dan muara di Indonesia ini berstatus Terancam Punah dan dilindungi. Moncong panjang bergeriginya dipenuhi sensor listrik untuk mendeteksi detak jantung mangsa di balik pasir, namun bentuk moncong itu pula yang membuatnya mudah tersangkut jaring nelayan (bycatch) selain ancaman rusaknya mangrove.",
-        photo: PHOTO.ocean,
         questions: [
             {
                 question: "Di perairan mana pari gergaji lancip biasa hidup?",
@@ -653,7 +626,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Sirip ikan ini bergerak secara bergantian (kanan depan bersama kiri belakang), persis seperti gerakan kaki hewan darat saat berjalan.",
         recap: "Ikan laut dalam asal perairan Sulawesi Utara (Manado) hingga Papua ini berstatus Rentan dan dilindungi. Dijuluki \"fosil hidup\" karena sempat dikira punah bersama dinosaurus, sirip berdagingnya bergerak secara bergantian (kanan depan bersama kiri belakang) persis seperti gerakan kaki hewan darat berjalan. Ancaman utamanya adalah jaring laut dalam.",
-        photo: PHOTO.ocean,
         questions: [
             {
                 question: "Di perairan manakah ikan raja laut pertama kali ditemukan di Indonesia?",
@@ -697,7 +669,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Arwana adalah induk yang sangat protektif—pejantannya akan mengerami dan menjaga telur serta anak-anaknya yang baru menetas di dalam mulutnya sendiri.",
         recap: "Ikan bersisik merah berkilau asal Kalimantan Barat (Sungai Kapuas dan Danau Sentarum) ini berstatus Risiko Rendah secara global berkat penangkaran, namun populasi liarnya langka (CITES Appendix I) dan tangkapan alamnya dilindungi ketat. Pejantannya mengerami telur dan menjaga anak-anaknya di dalam mulut, sementara ancaman di alam adalah perburuan serta kerusakan rawa gambut.",
-        photo: PHOTO.river,
         questions: [
             {
                 question: "Dari sungai dan danau manakah arwana super red berasal secara alami?",
@@ -743,7 +714,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Ukurannya sangat mungil, rata-rata hanya sekitar 2–4 cm—cukup kecil untuk duduk di atas ujung jari manusia.",
         recap: "Kodok mungil berukuran hanya 2–4 cm asal hutan hujan pegunungan Jawa Barat (Gede Pangrango dan Halimun Salak) ini berstatus Kritis dan dilindungi negara. Warna merahnya mencolok di antara serasah daun, dan kulit tipisnya berfungsi sebagai \"alarm alami\" yang sangat peka terhadap polusi air maupun hilangnya tutupan hutan.",
-        photo: PHOTO.frog,
         questions: [
             {
                 question: "Di kawasan pegunungan mana kodok merah hidup secara alami?",
@@ -787,7 +757,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Hewan ini adalah satu-satunya jenis katak di dunia yang diketahui tidak memiliki paru-paru—ia bernapas sepenuhnya melalui permukaan kulitnya.",
         recap: "Katak endemik sungai pegunungan berarus deras di Kalimantan Barat ini berstatus Rentan (belum masuk daftar dilindungi PermenLHK). Tubuhnya pipih agar mudah menempel di bebatuan sungai, dan ia adalah satu-satunya jenis katak di dunia yang tidak memiliki paru-paru sehingga bernapas sepenuhnya lewat kulit. Tambang emas liar dan pendangkalan sungai menjadi ancaman seriusnya.",
-        photo: PHOTO.frog,
         questions: [
             {
                 question: "Dari provinsi manakah katak kepala pipih kalimantan berasal?",
@@ -831,7 +800,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Berkat selaput kakinya yang lebar, katak ini mampu melayang di udara sejauh lebih dari 15 meter dalam sekali lompatan.",
         recap: "Katak hijau cerah penghuni tajuk pohon tinggi di hutan hujan Sumatra dan Kalimantan ini berstatus Risiko Rendah (belum masuk daftar dilindungi). Berkat selaput lebar di antara jari-jari kaki dan tangannya yang berfungsi seperti parasut mini, ia mampu melayang sejauh lebih dari 15 meter antar dahan, dan terancam oleh penebangan hutan.",
-        photo: PHOTO.frog,
         questions: [
             {
                 question: "Di mana katak terbang Wallace menghabiskan sebagian besar hidupnya?",
@@ -875,7 +843,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Saat merasa terancam, katak ini tidak langsung melompat kabur, melainkan mematung total agar dikira sehelai daun gugur.",
         recap: "Penghuni lantai hutan pegunungan di Pulau Jawa ini berstatus Risiko Rendah (belum masuk daftar dilindungi). Tubuhnya cokelat keabu-abuan dengan lipatan kulit mirip tulang daun dan tonjolan runcing di atas mata; saat terancam, ia mematung total agar dikira daun gugur. Menyusutnya hutan pegunungan lembap menggerus ruang hidupnya.",
-        photo: PHOTO.frog,
         questions: [
             {
                 question: "Dari pulau manakah katak bertanduk Jawa berasal?",
@@ -919,7 +886,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Spesies ini memegang rekor sebagai katak pohon terbesar di dunia, dengan ukuran tubuh betina dewasa yang bisa mencapai panjang 13–14 cm.",
         recap: "Katak berwarna hijau terang dengan garis putih khas di sepanjang bibir bawahnya ini berasal dari Papua dan Maluku, berstatus Risiko Rendah (belum masuk daftar dilindungi). Spesies ini merupakan katak pohon terbesar di dunia dengan betina dewasa mencapai panjang 13–14 cm, dan terancam oleh perubahan habitat serta penangkapan untuk peliharaan.",
-        photo: PHOTO.frog,
         questions: [
             {
                 question: "Di wilayah Indonesia bagian mana katak pohon bibir-putih hidup secara alami?",
@@ -965,7 +931,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Capitnya punya daya jepit yang sangat kuat, sanggup mengupas sabut dan memecah batok kelapa utuh.",
         recap: "Krustasea darat terbesar di dunia asal pesisir dan pulau kecil Indonesia timur (Sulawesi, Maluku, Nusa Tenggara, Papua) ini berstatus Rentan dan dilindungi. Larvanya hidup di laut sebelum beradaptasi penuh di darat saat dewasa—bahkan bisa tenggelam jika lama terendam air—dan capit kuatnya sanggup memecah batok kelapa. Perburuan konsumsi dan rusaknya pesisir mengancam populasinya.",
-        photo: PHOTO.coast,
         questions: [
             {
                 question: "Di kawasan mana ketam kenari ditemukan di Indonesia?",
@@ -1009,7 +974,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Darah belangkas berwarna biru cerah (bukan merah) karena mengandung tembaga, bukan zat besi seperti darah manusia.",
         recap: "Satwa purba berbentuk kubah berekor runcing dari pesisir dan mangrove Sumatra, Jawa, Kalimantan, hingga Papua ini berstatus Kurang Data di IUCN namun dilindungi di Indonesia. Dijuluki \"fosil hidup\", darah belangkas berwarna biru cerah karena mengandung tembaga, dan kelestariannya sangat bergantung pada keutuhan hutan mangrove.",
-        photo: PHOTO.coast,
         questions: [
             {
                 question: "Mengapa darah belangkas padi berwarna biru cerah dan bukan merah?",
@@ -1053,7 +1017,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Kima raksasa bisa hidup hingga lebih dari 100 tahun dan \"berkebun\" alga mikroskopis di dalam jaringan tubuhnya sendiri untuk mendapatkan makanan dari sinar matahari.",
         recap: "Kerang terbesar di dunia (bisa lebih dari 1 meter) penghuni terumbu karang Sulawesi, Maluku, Nusa Tenggara, dan Papua ini berstatus Kritis dan dilindungi. Berperan sebagai penyaring air alami, kima bisa hidup lebih dari 100 tahun dan \"berkebun\" alga mikroskopis di tubuhnya untuk memperoleh makanan dari sinar matahari. Perburuan daging dan cangkangnya menjadi ancaman utama.",
-        photo: PHOTO.reef,
         questions: [
             {
                 question: "Berapa ukuran maksimal yang dapat dicapai oleh kima raksasa?",
@@ -1097,7 +1060,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Rentang sayap kupu-kupu ini bisa mencapai sekitar 14–19 cm—ukurannya hampir sebesar burung kecil, makanya dijuluki \"sayap burung\".",
         recap: "Kupu-kupu endemik hutan Papua ini berstatus Risiko Rendah di IUCN (CITES Appendix II) dan dilindungi di Indonesia. Rentang sayapnya mencapai 14–19 cm hampir sebesar burung kecil dengan warna hitam, hijau zamrud, emas, serta ekor tipis pada pejantan. Peran utamanya adalah menyerbuki bunga hutan, sementara ancamannya adalah kolektor ilegal dan hilangnya tumbuhan inang.",
-        photo: PHOTO.insect,
         questions: [
             {
                 question: "Dari pulau manakah kupu-kupu sayap burung surga berasal?",
@@ -1141,7 +1103,6 @@ export const faunaJournals: FaunaJournal[] = [
         funFact:
             "Di dalam cangkangnya terdapat puluhan ruang kosong yang bisa diisi air atau gas secara bergantian—persis seperti cara kerja kapal selam saat mengatur kedalaman.",
         recap: "Kerabat cumi-cumi purba dari perairan laut dalam Indonesia timur (Maluku, Sulawesi, Nusa Tenggara, Papua) ini berstatus Belum Dievaluasi di IUCN (CITES Appendix II) dan dilindungi di Indonesia. Di dalam cangkang spiralnya terdapat puluhan ruang kosong yang diisi air atau gas secara bergantian layaknya kapal selam untuk mengatur kedalaman. Perburuan cangkangnya untuk koleksi mewah menjadi ancaman utama.",
-        photo: PHOTO.reef,
         questions: [
             {
                 question: "Dengan kelompok hewan apakah nautilus berongga berkerabat dekat?",

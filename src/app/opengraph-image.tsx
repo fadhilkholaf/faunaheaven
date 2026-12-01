@@ -18,7 +18,7 @@ export default function OpengraphImage() {
                     justifyContent: "space-between",
                     padding: "72px 80px",
                     background: site.colors.paper,
-                    color: "#18352a",
+                    color: "#26332b",
                 }}
             >
                 <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
@@ -74,7 +74,7 @@ export default function OpengraphImage() {
                         style={{
                             marginTop: 28,
                             fontSize: 30,
-                            color: "#52605a",
+                            color: "#45524a",
                         }}
                     >
                         Materi satwa dilindungi Indonesia dan kuis berhadiah koin.
