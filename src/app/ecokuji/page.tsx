@@ -99,7 +99,7 @@ export default async function EcoKujiPage({
                             })}
                         </nav>
                         <article className="overflow-hidden rounded-[28px] border border-line bg-surface">
-                            <div className="relative aspect-[16/9] bg-mint xl:aspect-[21/9]">
+                            <div className="relative aspect-[16/9] bg-mint">
                                 <img
                                     src={active.imageUrl}
                                     alt={`Banner ${active.title}`}

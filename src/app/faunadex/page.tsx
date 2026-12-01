@@ -3,10 +3,8 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "../../lib/prisma";
 import { getCurrentUser } from "../../lib/server-auth";
-import { ConvertDuplicate } from "../../components/convert-duplicate";
 import { SiteNav } from "../../components/site-nav";
-import { FaunaDetailDialog } from "../../components/fauna-detail-dialog";
-import { RarityBadge } from "../../components/rarity-badge";
+import { FaunaDexGrid } from "../../components/faunadex-grid";
 
 export const metadata: Metadata = {
     title: "FaunaDex",
@@ -57,56 +55,24 @@ export default async function FaunaDexPage() {
                         </p>
                     </div>
                 </div>
-                <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-                    {entries.map((entry) => {
-                        const quantity = entry.collections[0]?.quantity ?? 0;
-                        return (
-                            <article
-                                key={entry.id}
-                                className={`overflow-hidden rounded-[24px] border border-line bg-surface ${!quantity ? "opacity-55 grayscale" : ""}`}
-                            >
-                                <img
-                                    src={entry.imageUrl}
-                                    alt={entry.name}
-                                    className="aspect-square w-full object-cover"
-                                />
-                                <div className="p-4">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <h2 className="font-bold text-ink">
-                                            {entry.name}
-                                        </h2>
-                                        <RarityBadge rarity={entry.rarity} />
-                                    </div>
-                                    <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-ink-muted" title={entry.description}>
-                                        {entry.description}
-                                    </p>
-                                    <p className="mt-2 text-[11px] font-semibold text-ink-muted">
-                                        {entry.habitat} · {entry.scientificName}
-                                    </p>
-                                    <p className="mt-2 text-xs font-bold text-forest-fg">
-                                        {quantity
-                                            ? `x${quantity} terkumpul`
-                                            : "Terkunci"}
-                                    </p>
-                                    {quantity > 1 && (
-                                        <ConvertDuplicate
-                                            faunaEntryId={entry.id}
-                                        />
-                                    )}
-                                    <FaunaDetailDialog
-                                        entry={entry}
-                                        quantity={quantity}
-                                        materiHref={
-                                            materiSlugs.has(entry.slug)
-                                                ? `/materi/${entry.slug}`
-                                                : undefined
-                                        }
-                                    />
-                                </div>
-                            </article>
-                        );
-                    })}
-                </div>
+                <FaunaDexGrid
+                    cards={entries.map((entry) => ({
+                        id: entry.id,
+                        slug: entry.slug,
+                        name: entry.name,
+                        scientificName: entry.scientificName,
+                        description: entry.description,
+                        imageUrl: entry.imageUrl,
+                        habitat: entry.habitat,
+                        rarity: entry.rarity,
+                        quantity: entry.collections[0]?.quantity ?? 0,
+                        // Seeded cards use the materi slug as their id, which
+                        // stays put even if an admin renames the card's slug.
+                        materiHref: [entry.slug, entry.id]
+                            .filter((key) => materiSlugs.has(key))
+                            .map((key) => `/materi/${key}`)[0],
+                    }))}
+                />
             </section>
         </main>
     );

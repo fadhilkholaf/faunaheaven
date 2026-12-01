@@ -12,7 +12,7 @@ import {
     faunaJournals,
     iucnGuide,
 } from "./seed-data/fauna-journals";
-import { kujiBoxes, kujiDescription, legacyKuji } from "./seed-data/ecokuji";
+import { kujiBoxes, legacyKuji } from "./seed-data/ecokuji";
 import { faunaImages, publicUrl } from "./seed-data/fauna-images";
 
 const adapter = new PrismaPg({
@@ -165,7 +165,7 @@ async function seedFaq() {
         [
             "EcoKuji",
             "Bagaimana cara kerja EcoKuji?",
-            "Ada lima box EcoKuji, satu per kelompok satwa. Setiap box berisi 40 tiket dengan tingkat N, SR, SSR, dan UR. Semua tiket yang tersisa punya peluang yang sama, jadi peluang sebuah hadiah adalah sisa tiketnya dibagi seluruh tiket yang tersisa.",
+            "Ada enam box EcoKuji, satu per kelompok satwa. Setiap box berisi 40 tiket dengan tingkat N, SR, SSR, dan UR. Semua tiket yang tersisa punya peluang yang sama, jadi peluang sebuah hadiah adalah sisa tiketnya dibagi seluruh tiket yang tersisa.",
         ],
         [
             "EcoKuji",
@@ -223,8 +223,14 @@ async function seedFaq() {
 }
 
 async function seedEcoKuji() {
-    for (const box of kujiBoxes) {
+    // Lists sort by createdAt; pin it so boxes and FaunaDex cards keep the
+    // order defined in the seed data, whenever each row was first created.
+    const order = (index: number) =>
+        new Date(Date.UTC(2026, 0, 1) + index * 60_000);
+    let cardIndex = 0;
+    for (const [boxIndex, box] of kujiBoxes.entries()) {
         const bannerData = {
+            createdAt: order(boxIndex),
             category: box.category,
             title: box.title,
             description: box.description,
@@ -242,15 +248,19 @@ async function seedEcoKuji() {
             const faunaData = {
                 name: animal.name,
                 scientificName: animal.scientificName,
-                description: kujiDescription(animal),
+                description: animal.description,
+                createdAt: order(cardIndex++),
                 imageUrl: publicUrl(animal.image),
                 habitat: animal.habitat,
                 rarity,
             };
+            // Match on the stable id (admins can rename slugs) and leave card
+            // text and images alone once created, so admin edits survive a
+            // re-seed; only gameplay fields and list order follow the seed.
             const fauna = await prisma.faunaEntry.upsert({
-                where: { slug: animal.slug },
+                where: { id: animal.slug },
                 create: { id: animal.slug, slug: animal.slug, ...faunaData },
-                update: faunaData,
+                update: { rarity, createdAt: faunaData.createdAt },
             });
             const isLastOne = animal.rarity === "MUR";
             await prisma.gachaPrize.upsert({
@@ -273,6 +283,9 @@ async function seedEcoKuji() {
             });
         }
     }
+    // If a box's ticket counts shrank, a running round can't hold more
+    // tickets than a full one.
+    await prisma.$executeRaw`UPDATE "GachaPrize" SET "stock" = "initialStock" WHERE "stock" > "initialStock"`;
 }
 
 async function seedMissions() {
