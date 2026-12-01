@@ -1,4 +1,4 @@
-// Journal articles + quizzes about protected Indonesian fauna.
+// Materi articles + kuis about protected Indonesian fauna.
 // Source: "kuis materi fauna heaven" (materi, fun fact, materi pengingat, kuis).
 // `answer` is the 0-based index of the correct option (A=0, B=1, C=2, D=3).
 

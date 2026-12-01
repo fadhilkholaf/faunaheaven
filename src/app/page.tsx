@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, Heart, PawPrint, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { CourseCatalog } from "../components/course-catalog";
+import { MateriCatalog } from "../components/materi-catalog";
 import { prisma } from "../lib/prisma";
 import { SiteNav } from "../components/site-nav";
 
@@ -10,9 +10,17 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
-    const courses = await prisma.course.findMany({
-        include: { category: true },
+    const materi = await prisma.journal.findMany({
         orderBy: { createdAt: "asc" },
+        select: {
+            id: true,
+            slug: true,
+            title: true,
+            group: true,
+            excerpt: true,
+            imageUrl: true,
+            readingMin: true,
+        },
     });
     return (
         <main className="min-h-screen overflow-x-clip bg-paper text-ink">
@@ -31,24 +39,24 @@ export default async function HomePage() {
                         lebih dalam.
                     </h1>
                     <p className="mt-8 max-w-lg text-lg leading-8 text-ink-soft">
-                        Bangun hubungan yang lebih dekat dengan dunia kehidupan melalui kursus konservasi singkat dan catatan lapangan yang indah.
+                        Bangun hubungan yang lebih dekat dengan dunia kehidupan melalui materi singkat tentang satwa dilindungi Indonesia dan kuis berhadiah koin.
                     </p>
                     <div className="mt-9 flex flex-wrap gap-3">
                         <a
-                            href="#catalog"
+                            href="#materi"
                             className="group inline-flex items-center gap-3 rounded-full bg-coral px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-coral/20"
                         >
-                            Jelajahi kursus{" "}
+                            Mulai belajar{" "}
                             <ArrowRight
                                 size={17}
                                 className="transition-transform group-hover:translate-x-1"
                             />
                         </a>
                         <Link
-                            href="/journal"
+                            href="/kuis"
                             className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3.5 text-sm font-bold text-ink"
                         >
-                            Baca jurnal
+                            Coba kuis
                         </Link>
                     </div>
                     <p className="mt-9 flex items-center gap-2 text-sm text-ink-muted">
@@ -87,7 +95,18 @@ export default async function HomePage() {
                     </div>
                 </div>
             </section>
-            <CourseCatalog courses={courses} />
+            <section
+                id="materi"
+                className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-20 lg:px-10 lg:pb-28"
+            >
+                <p className="mb-3 text-xs font-bold tracking-[0.18em] text-forest-fg uppercase">
+                    Pelajari kehidupan di sekitar kita
+                </p>
+                <h2 className="mb-8 font-serif text-4xl font-medium tracking-tight text-ink sm:text-5xl">
+                    Materi satwa dilindungi Indonesia.
+                </h2>
+                <MateriCatalog items={materi} />
+            </section>
             <section className="border-y border-line bg-surface/65 px-6 py-20 lg:px-10">
                 <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-3">
                     <div className="rounded-[28px] bg-mint p-7">
@@ -96,7 +115,7 @@ export default async function HomePage() {
                             Belajar sesuai ritmemu
                         </h2>
                         <p className="mt-3 leading-7 text-ink-muted">
-                            Modul singkat dan bermakna untuk kehidupan nyata dan pikiran yang ingin tahu.
+                            Materi singkat tentang asal, status, dan fakta unik setiap satwa.
                         </p>
                     </div>
                     <div className="rounded-[28px] bg-coral-soft p-7">
@@ -114,7 +133,7 @@ export default async function HomePage() {
                             Dapatkan hadiah sambil belajar
                         </h2>
                         <p className="mt-3 leading-7 text-ink-muted">
-                            Selesaikan kursus dan kuis untuk menambah saldo koin FaunaHeaven.
+                            Kerjakan kuis untuk menambah koin, lalu tarik EcoKuji untuk melengkapi FaunaDex.
                         </p>
                     </div>
                 </div>

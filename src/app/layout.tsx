@@ -38,7 +38,7 @@ export const metadata: Metadata = {
         "satwa dilindungi",
         "konservasi",
         "edukasi lingkungan",
-        "kursus konservasi",
+        "materi satwa dilindungi",
         "kuis satwa",
         "IUCN",
         "FaunaDex",

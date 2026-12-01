@@ -50,14 +50,12 @@ export async function POST(request: NextRequest) {
                 [
                     "BANNER_UNAVAILABLE",
                     "INSUFFICIENT_COINS",
-                    "INSUFFICIENT_STOCK",
                 ].includes(error.message)
             )
                 return errorResponse(
                     error.message,
                     {
                         INSUFFICIENT_COINS: "Koinmu belum cukup untuk putaran ini.",
-                        INSUFFICIENT_STOCK: "Stok hadiah banner ini tidak cukup.",
                         BANNER_UNAVAILABLE: "Banner ini sedang tidak tersedia.",
                     }[error.message] ?? "Putaran tidak dapat diproses.",
                     409,

@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
     title: "Profil",
     description:
-        "Profil, saldo koin, dan jalur belajarmu di FaunaHeaven.",
+        "Profil, saldo koin, dan riwayat kuismu di FaunaHeaven.",
     alternates: { canonical: "/profile" },
     robots: { index: false, follow: false },
 };
@@ -22,12 +22,19 @@ export default async function ProfilePage() {
     const user = await getCurrentUser();
     if (!user) redirect("/login");
     const dailyRewardRef = dailyRewardReference();
-    const [profile, wallet, enrollments, dailyReward] = await Promise.all([
+    const [profile, wallet, attempts, dailyReward] = await Promise.all([
         prisma.userProfile.findUnique({ where: { userId: user.id } }),
         prisma.wallet.findUnique({ where: { userId: user.id } }),
-        prisma.courseEnrollment.findMany({
+        prisma.quizAttempt.findMany({
             where: { userId: user.id },
-            include: { course: true },
+            orderBy: { createdAt: "desc" },
+            select: {
+                id: true,
+                journalId: true,
+                score: true,
+                total: true,
+                journal: { select: { slug: true, title: true } },
+            },
         }),
         prisma.coinTransaction.findUnique({
             where: {
@@ -40,6 +47,12 @@ export default async function ProfilePage() {
             select: { id: true },
         }),
     ]);
+    // Only the first attempt per kuis counts; list each kuis once.
+    const quizzes = [
+        ...new Map(
+            [...attempts].reverse().map((attempt) => [attempt.journalId, attempt]),
+        ).values(),
+    ].reverse();
     return (
         <main className="min-h-screen bg-paper text-ink">
             <SiteNav />
@@ -69,40 +82,40 @@ export default async function ProfilePage() {
                         </div>
                         <div>
                             <strong className="block text-3xl">
-                                {enrollments.length}
+                                {quizzes.length}
                             </strong>
                             <span className="text-sm text-[#c5e1d2]">
-                                kursus
+                                kuis selesai
                             </span>
                         </div>
                     </div>
                 </div>
                 <DailyReward claimed={Boolean(dailyReward)} />
                 <h2 className="mt-12 font-serif text-3xl text-ink">
-                    Jalur belajarmu
+                    Kuis yang sudah kamu kerjakan
                 </h2>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                    {enrollments.length ? (
-                        enrollments.map(({ course }) => (
+                    {quizzes.length ? (
+                        quizzes.map((attempt) => (
                             <Link
-                                key={course.id}
-                                href={`/learn/${course.id}`}
+                                key={attempt.id}
+                                href={`/kuis/${attempt.journal.slug}`}
                                 className="rounded-2xl border border-line bg-surface p-5 font-bold text-ink hover:border-line-strong"
                             >
-                                {course.title}
+                                {attempt.journal.title}
                                 <span className="mt-2 block text-sm font-normal text-ink-muted">
-                                    Lanjut belajar →
+                                    Skor {attempt.score}/{attempt.total}
                                 </span>
                             </Link>
                         ))
                     ) : (
                         <p className="text-ink-muted">
-                            Kamu belum mengikuti kursus apa pun.{" "}
+                            Kamu belum mengerjakan kuis apa pun.{" "}
                             <Link
-                                href="/#catalog"
+                                href="/materi"
                                 className="font-bold text-forest-fg"
                             >
-                                Jelajahi katalog.
+                                Mulai dari materi.
                             </Link>
                         </p>
                     )}

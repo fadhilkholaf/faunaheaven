@@ -1,10 +1,5 @@
 import { z } from "zod";
 
-export const enrollmentSchema = z.object({ courseId: z.string().min(1) });
-export const moduleCompletionSchema = z.object({
-    courseId: z.string().min(1),
-    moduleId: z.string().min(1),
-});
 export const quizSubmissionSchema = z.object({
     journalId: z.string().min(1),
     attemptKey: z.string().min(8).max(100),

@@ -52,30 +52,6 @@ export const serverResources: Record<string, ServerResource> = {
             orderBy: { createdAt: "desc" },
         },
     },
-    categories: {
-        delegate: () => asDelegate(prisma.courseCategory),
-        list: {
-            include: { _count: { select: { courses: true } } },
-            orderBy: { name: "asc" },
-        },
-    },
-    courses: {
-        delegate: () => asDelegate(prisma.course),
-        list: {
-            include: {
-                category: { select: { name: true } },
-                _count: { select: { modules: true } },
-            },
-            orderBy: { createdAt: "desc" },
-        },
-    },
-    modules: {
-        delegate: () => asDelegate(prisma.courseModule),
-        list: {
-            include: { course: { select: { title: true } } },
-            orderBy: [{ courseId: "asc" }, { position: "asc" }],
-        },
-    },
     journal: {
         delegate: () => asDelegate(prisma.journal),
         list: {
@@ -150,16 +126,8 @@ export const serverResources: Record<string, ServerResource> = {
 export async function listRelationOptions(): Promise<
     Record<RelationKey, Array<{ value: string; label: string }>>
 > {
-    const [categories, courses, journal, ecokuji, faunadex] = await Promise.all(
+    const [journal, ecokuji, faunadex] = await Promise.all(
         [
-            prisma.courseCategory.findMany({
-                select: { id: true, name: true },
-                orderBy: { name: "asc" },
-            }),
-            prisma.course.findMany({
-                select: { id: true, title: true },
-                orderBy: { title: "asc" },
-            }),
             prisma.journal.findMany({
                 select: { id: true, title: true },
                 orderBy: { title: "asc" },
@@ -175,8 +143,6 @@ export async function listRelationOptions(): Promise<
         ],
     );
     return {
-        categories: categories.map((c) => ({ value: c.id, label: c.name })),
-        courses: courses.map((c) => ({ value: c.id, label: c.title })),
         journal: journal.map((j) => ({ value: j.id, label: j.title })),
         ecokuji: ecokuji.map((b) => ({ value: b.id, label: b.title })),
         faunadex: faunadex.map((f) => ({ value: f.id, label: f.name })),

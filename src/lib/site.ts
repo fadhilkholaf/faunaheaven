@@ -4,7 +4,7 @@ export const site = {
     name: "FaunaHeaven",
     tagline: "Belajar tentang alam",
     description:
-        "Belajar mengenal satwa liar Indonesia lewat kursus konservasi singkat, jurnal lapangan, dan kuis berhadiah koin. Kumpulkan kartu FaunaDex lewat EcoKuji.",
+        "Belajar mengenal satwa dilindungi Indonesia lewat materi singkat dan kuis berhadiah koin. Kumpulkan kartu FaunaDex lewat EcoKuji.",
     locale: "id_ID",
     colors: {
         forest: "#1f7a5c",
@@ -37,6 +37,22 @@ export function siteUrl() {
     } catch {
         return new URL("http://localhost:3000");
     }
+}
+
+/**
+ * WhatsApp chat link for the contact person, from WHATSAPP_NUMBER (country
+ * code + number, e.g. 6281234567890; spaces, dashes and a leading + or 0 are
+ * fine). Returns null when it is not configured.
+ */
+export function whatsappUrl(
+    message = "Halo tim FaunaHeaven, saya ingin bertanya.",
+    raw = process.env.WHATSAPP_NUMBER,
+) {
+    let digits = (raw ?? "").replace(/\D/g, "");
+    // Local Indonesian format (08…) → international (628…).
+    if (digits.startsWith("0")) digits = `62${digits.slice(1)}`;
+    if (digits.length < 8) return null;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 /** Paw-print glyph (Lucide "paw-print", 24×24 viewBox, stroke-based). */

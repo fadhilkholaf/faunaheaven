@@ -13,8 +13,8 @@ type MainNavProps = {
 };
 
 const links = [
-    ["/#catalog", "Kursus"],
-    ["/journal", "Jurnal"],
+    ["/materi", "Materi"],
+    ["/kuis", "Kuis"],
     ["/ecokuji", "EcoKuji"],
     ["/faunadex", "FaunaDex"],
     ["/leaderboard", "Peringkat"],

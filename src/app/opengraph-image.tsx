@@ -77,7 +77,7 @@ export default function OpengraphImage() {
                             color: "#52605a",
                         }}
                     >
-                        Kursus konservasi, jurnal lapangan, dan kuis berhadiah koin.
+                        Materi satwa dilindungi Indonesia dan kuis berhadiah koin.
                     </div>
                 </div>
                 <div

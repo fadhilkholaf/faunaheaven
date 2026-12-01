@@ -1,5 +1,6 @@
 "use client";
 
+import { RarityBadge, rarityNames } from "./rarity-badge";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
 
 type FaunaEntry = {
@@ -24,7 +25,7 @@ export function FaunaDetailDialog({ entry, quantity }: { entry: FaunaEntry; quan
                         <p className="text-xs font-bold uppercase tracking-wider text-forest-fg">Tentang fauna</p>
                         <p className="mt-2 max-h-64 overflow-y-auto pr-3 text-base leading-7 text-ink-soft">{entry.description}</p>
                     </div>
-                    <dl className="mt-7 grid grid-cols-2 gap-4 text-sm"><div className="rounded-xl bg-mint p-3"><dt className="text-xs text-ink-muted">Habitat</dt><dd className="mt-1 font-bold text-ink">{entry.habitat}</dd></div><div className="rounded-xl bg-gold-soft p-3"><dt className="text-xs text-gold-fg">Kelangkaan</dt><dd className="mt-1 font-bold text-gold-fg">{entry.rarity.toLowerCase()}</dd></div></dl>
+                    <dl className="mt-7 grid grid-cols-2 gap-4 text-sm"><div className="rounded-xl bg-mint p-3"><dt className="text-xs text-ink-muted">Habitat</dt><dd className="mt-1 font-bold text-ink">{entry.habitat}</dd></div><div className="rounded-xl bg-gold-soft p-3"><dt className="text-xs text-gold-fg">Kelangkaan</dt><dd className="mt-1 flex items-center gap-2 font-bold text-gold-fg"><RarityBadge rarity={entry.rarity} />{rarityNames[entry.rarity] ?? entry.rarity}</dd></div></dl>
                     <p className="mt-5 text-sm font-bold text-forest-fg">Koleksimu: {quantity ? `x${quantity}` : "Belum ditemukan"}</p>
                 </div>
             </div>

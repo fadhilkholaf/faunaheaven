@@ -18,6 +18,21 @@ export function appDayKey(now = new Date()) {
 }
 
 /**
+ * The last `days` app-time-zone days ending today: their `YYYY-MM-DD` keys
+ * (oldest first), the instant the first day starts, and the start of the
+ * equally long period before it. WIB has no daylight saving, so a fixed
+ * +07:00 offset is exact.
+ */
+export function appDayRange(days: number, now = new Date()) {
+    const keys = Array.from({ length: days }, (_, index) =>
+        appDayKey(new Date(now.getTime() - (days - 1 - index) * 86_400_000)),
+    );
+    const start = new Date(`${keys[0]}T00:00:00+07:00`);
+    const previousStart = new Date(start.getTime() - days * 86_400_000);
+    return { keys, start, previousStart };
+}
+
+/**
  * The app-time-zone calendar day as a Date at UTC midnight, which is how
  * Prisma reads and writes `@db.Date` columns.
  */

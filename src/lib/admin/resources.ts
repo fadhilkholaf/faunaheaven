@@ -4,10 +4,9 @@
 // server-only imports.
 
 import { z } from "zod";
+import { RARITIES } from "../reward-rules";
 
 export type RelationKey =
-    | "categories"
-    | "courses"
     | "journal"
     | "ecokuji"
     | "faunadex";
@@ -61,7 +60,7 @@ export type AdminResourceConfig = {
     deleteWarning?: string;
 };
 
-export const RARITIES = ["COMMON", "RARE", "EPIC", "LEGENDARY"] as const;
+export { RARITIES };
 
 const imageUrl: AdminField = {
     name: "imageUrl",
@@ -96,141 +95,25 @@ export const adminResources: AdminResourceConfig[] = [
         ],
     },
     {
-        key: "categories",
-        title: "Kategori kursus",
-        singular: "kategori",
-        description: "Kelompok topik untuk katalog kursus.",
-        group: "Konten",
-        canCreate: true,
-        canDelete: true,
-        deleteWarning: "Kategori yang masih dipakai kursus tidak dapat dihapus.",
-        fields: [
-            { name: "name", label: "Nama", type: "text", max: 80 },
-            { name: "slug", label: "Slug", type: "slug" },
-        ],
-        columns: [
-            { label: "Nama", path: "name" },
-            { label: "Slug", path: "slug" },
-            { label: "Kursus", path: "_count.courses", format: "number" },
-        ],
-    },
-    {
-        key: "courses",
-        title: "Kursus",
-        singular: "kursus",
-        description: "Katalog kursus dan hadiah penyelesaiannya.",
-        group: "Konten",
-        canCreate: true,
-        canDelete: true,
-        deleteWarning:
-            "Menghapus kursus juga menghapus modul, pendaftaran, dan progres peserta.",
-        fields: [
-            { name: "title", label: "Judul", type: "text", max: 160 },
-            { name: "slug", label: "Slug", type: "slug" },
-            {
-                name: "categoryId",
-                label: "Kategori",
-                type: "relation",
-                relation: "categories",
-            },
-            { name: "provider", label: "Penyedia", type: "text", max: 120 },
-            {
-                name: "description",
-                label: "Deskripsi",
-                type: "textarea",
-                wide: true,
-            },
-            imageUrl,
-            {
-                name: "level",
-                label: "Tingkat",
-                type: "select",
-                options: ["BEGINNER", "INTERMEDIATE", "ADVANCED"],
-            },
-            { name: "rating", label: "Rating", type: "decimal", min: 0, max: 5 },
-            {
-                name: "durationMin",
-                label: "Durasi (menit)",
-                type: "number",
-                min: 1,
-            },
-            {
-                name: "rewardCoins",
-                label: "Hadiah koin",
-                type: "number",
-                min: 0,
-            },
-        ],
-        columns: [
-            { label: "Judul", path: "title" },
-            { label: "Kategori", path: "category.name" },
-            { label: "Modul", path: "_count.modules", format: "number" },
-            { label: "Hadiah", path: "rewardCoins", format: "number" },
-        ],
-    },
-    {
-        key: "modules",
-        title: "Modul kursus",
-        singular: "modul",
-        description: "Materi belajar di dalam setiap kursus.",
-        group: "Konten",
-        canCreate: true,
-        canDelete: true,
-        deleteWarning: "Progres peserta untuk modul ini juga akan terhapus.",
-        fields: [
-            {
-                name: "courseId",
-                label: "Kursus",
-                type: "relation",
-                relation: "courses",
-            },
-            {
-                name: "position",
-                label: "Urutan",
-                type: "number",
-                min: 1,
-                help: "Urutan harus unik di dalam satu kursus.",
-            },
-            { name: "title", label: "Judul", type: "text", max: 160 },
-            {
-                name: "durationMin",
-                label: "Durasi (menit)",
-                type: "number",
-                min: 1,
-            },
-            {
-                name: "summary",
-                label: "Ringkasan",
-                type: "textarea",
-                wide: true,
-            },
-            {
-                name: "content",
-                label: "Isi materi",
-                type: "textarea",
-                wide: true,
-                max: 50000,
-            },
-        ],
-        columns: [
-            { label: "Judul", path: "title" },
-            { label: "Kursus", path: "course.title" },
-            { label: "Urutan", path: "position", format: "number" },
-        ],
-    },
-    {
         key: "journal",
-        title: "Jurnal",
-        singular: "artikel",
-        description: "Artikel jurnal yang dibaca sebelum kuis.",
+        title: "Materi & kuis",
+        singular: "materi",
+        description: "Setiap materi tampil di /materi/[slug] dan kuisnya di /kuis/[slug].",
         group: "Konten",
         canCreate: true,
         canDelete: true,
         deleteWarning:
-            "Menghapus artikel juga menghapus pertanyaan kuis dan riwayat jawabannya.",
+            "Menghapus materi juga menghapus soal kuisnya dan riwayat jawaban pengguna.",
         fields: [
             { name: "title", label: "Judul", type: "text", max: 160 },
             { name: "slug", label: "Slug", type: "slug" },
+            {
+                name: "group",
+                label: "Kelompok satwa",
+                type: "text",
+                max: 60,
+                help: "Contoh: Aves, Reptil, Pisces, Amfibi, Invertebrata.",
+            },
             {
                 name: "category",
                 label: "Kategori",
@@ -246,22 +129,23 @@ export const adminResources: AdminResourceConfig[] = [
             imageUrl,
             {
                 name: "excerpt",
-                label: "Cuplikan",
+                label: "Deskripsi singkat",
                 type: "textarea",
                 wide: true,
             },
             {
                 name: "content",
-                label: "Isi artikel",
+                label: "Isi materi",
                 type: "textarea",
                 wide: true,
                 max: 50000,
+                help: "Pisahkan paragraf dengan baris kosong. Paragraf yang diawali \"Fakta unik:\" atau \"Materi pengingat:\" tampil sebagai kotak sorotan.",
             },
         ],
         columns: [
             { label: "Judul", path: "title" },
-            { label: "Kategori", path: "category" },
-            { label: "Kuis", path: "_count.questions", format: "number" },
+            { label: "Kelompok", path: "group" },
+            { label: "Soal", path: "_count.questions", format: "number" },
             { label: "Dibuat", path: "createdAt", format: "date" },
         ],
     },
@@ -269,14 +153,14 @@ export const adminResources: AdminResourceConfig[] = [
         key: "questions",
         title: "Pertanyaan kuis",
         singular: "pertanyaan",
-        description: "Kuis yang muncul setelah membaca artikel jurnal.",
+        description: "Soal untuk setiap kuis.",
         group: "Konten",
         canCreate: true,
         canDelete: true,
         fields: [
             {
                 name: "journalId",
-                label: "Artikel",
+                label: "Materi",
                 type: "relation",
                 relation: "journal",
             },
@@ -304,7 +188,7 @@ export const adminResources: AdminResourceConfig[] = [
         ],
         columns: [
             { label: "Pertanyaan", path: "question" },
-            { label: "Artikel", path: "journal.title" },
+            { label: "Materi", path: "journal.title" },
             { label: "Urutan", path: "position", format: "number" },
         ],
     },
@@ -338,7 +222,7 @@ export const adminResources: AdminResourceConfig[] = [
         key: "ecokuji",
         title: "Banner EcoKuji",
         singular: "banner",
-        description: "Banner gacha, biaya putaran, dan masa aktifnya.",
+        description: "Box tiket EcoKuji, biaya tarikan, dan masa aktifnya.",
         group: "Gamifikasi",
         canCreate: true,
         canDelete: true,
@@ -392,7 +276,7 @@ export const adminResources: AdminResourceConfig[] = [
         key: "prizes",
         title: "Hadiah EcoKuji",
         singular: "hadiah",
-        description: "Kartu fauna di setiap banner beserta stok dan bobotnya.",
+        description: "Tiket di setiap box. Peluang = sisa tiket ÷ seluruh tiket tersisa. Box terisi ulang ke stok awal setelah tiket terakhir ditarik.",
         group: "Gamifikasi",
         canCreate: true,
         canDelete: true,
@@ -418,16 +302,15 @@ export const adminResources: AdminResourceConfig[] = [
                 options: RARITIES,
             },
             {
-                name: "weight",
-                label: "Bobot",
-                type: "number",
-                min: 0,
-                help: "Kartu umum otomatis mendapat bobot 5x.",
+                name: "isLastOne",
+                label: "Hadiah Last One",
+                type: "boolean",
+                help: "Diberikan kepada penarik tiket terakhir; tidak ikut diundi.",
             },
-            { name: "stock", label: "Stok", type: "number", min: 0 },
+            { name: "stock", label: "Sisa tiket", type: "number", min: 0 },
             {
                 name: "initialStock",
-                label: "Stok awal",
+                label: "Tiket per putaran",
                 type: "number",
                 min: 0,
             },
@@ -436,7 +319,8 @@ export const adminResources: AdminResourceConfig[] = [
             { label: "Fauna", path: "faunaEntry.name" },
             { label: "Banner", path: "banner.title" },
             { label: "Kelangkaan", path: "rarity" },
-            { label: "Stok", path: "stock", format: "number" },
+            { label: "Sisa", path: "stock", format: "number" },
+            { label: "Last One", path: "isLastOne", format: "boolean" },
         ],
     },
     {
@@ -495,7 +379,6 @@ export const adminResources: AdminResourceConfig[] = [
                 label: "Jenis",
                 type: "select",
                 options: [
-                    "COURSE_MODULE",
                     "QUIZ_COMPLETE",
                     "GACHA_SPIN",
                     "COLLECTION_ADD",

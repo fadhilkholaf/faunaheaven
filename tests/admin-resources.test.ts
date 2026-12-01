@@ -51,7 +51,7 @@ test("invalid codes, slugs and negative coins are rejected", () => {
         false,
     );
     assert.equal(
-        adminSchema(getAdminResource("courses")!, "update").safeParse({
+        adminSchema(getAdminResource("journal")!, "update").safeParse({
             slug: "Not A Slug",
         }).success,
         false,

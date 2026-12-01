@@ -1,17 +1,21 @@
+import type { Prisma } from "../../generated/prisma/client";
 import { prisma } from "./prisma";
 import { lockWallet } from "./wallet";
 import { appDay, appDayKey } from "./dates";
 import {
     DAILY_REWARD_COINS,
+    drawTicket,
     duplicateConversionCoins,
-    effectivePrizeWeight,
-    pickWeighted,
 } from "./reward-rules";
 import {
     CoinTransactionType,
     CollectionTransactionType,
     MissionType,
 } from "../../generated/prisma/enums";
+
+type WonDraw = Prisma.GachaDrawGetPayload<{
+    include: { prize: { include: { faunaEntry: true } } };
+}> & { isDuplicate: boolean };
 
 export function dailyRewardReference(date = new Date()) {
     return `daily-reward-${appDayKey(date)}`;
@@ -95,28 +99,37 @@ export async function spinGacha(
             throw new Error("BANNER_UNAVAILABLE");
         const cost = count === 10 ? banner.tenSpinCost : banner.spinCost;
         if (balance < cost) throw new Error("INSUFFICIENT_COINS");
+        // The box is shared by every player: lock all of its prizes so two
+        // spins can never take the same ticket or both win the last one.
         const locked = await tx.$queryRaw<
             Array<{ id: string; stock: number }>
-        >`SELECT "id", "stock" FROM "GachaPrize" WHERE "bannerId" = ${bannerId} AND "stock" > 0 FOR UPDATE`;
-        // Use stock values read under the lock, not the earlier snapshot.
+        >`SELECT "id", "stock" FROM "GachaPrize" WHERE "bannerId" = ${bannerId} FOR UPDATE`;
         const lockedStock = new Map(locked.map((row) => [row.id, row.stock]));
-        const available = banner.prizes
-            .filter((prize) => lockedStock.has(prize.id))
-            .map((prize) => ({ ...prize, stock: lockedStock.get(prize.id)! }));
-        if (available.reduce((sum, item) => sum + item.stock, 0) < count)
-            throw new Error("INSUFFICIENT_STOCK");
-        const draws = [];
+        const tickets = banner.prizes
+            .filter((prize) => !prize.isLastOne)
+            .map((prize) => ({
+                ...prize,
+                stock: lockedStock.get(prize.id) ?? prize.stock,
+            }));
+        const lastOne = banner.prizes.find((prize) => prize.isLastOne);
+        if (!tickets.some((prize) => prize.initialStock > 0))
+            throw new Error("BANNER_UNAVAILABLE");
+        const ticketsLeft = () =>
+            tickets.reduce((sum, prize) => sum + prize.stock, 0);
+        // A new round starts with every ticket back in the box.
+        const refill = () => {
+            for (const prize of tickets) prize.stock = prize.initialStock;
+        };
+        if (ticketsLeft() === 0) refill();
+
         const perDrawCost = count === 10 ? Math.ceil(cost / 10) : cost;
-        for (let i = 0; i < count; i++) {
-            const pool = available
-                .filter((item) => item.stock > 0)
-                .map((item) => ({ ...item, weight: effectivePrizeWeight(item) }));
-            const prize = pickWeighted(
-                pool.some((item) => item.weight > 0)
-                    ? pool
-                    : pool.map((item) => ({ ...item, weight: 1 })),
-            );
-            const existingCollection = await tx.userCollection.findUnique({
+        const draws: WonDraw[] = [];
+        let drawIndex = 0;
+        const award = async (
+            prize: (typeof banner.prizes)[number],
+            drawCost: number,
+        ) => {
+            const owned = await tx.userCollection.findUnique({
                 where: {
                     userId_faunaEntryId: {
                         userId,
@@ -125,19 +138,15 @@ export async function spinGacha(
                 },
                 select: { quantity: true },
             });
-            await tx.gachaPrize.update({
-                where: { id: prize.id },
-                data: { stock: { decrement: 1 } },
-            });
             const draw = await tx.gachaDraw.create({
                 data: {
                     userId,
                     bannerId,
                     prizeId: prize.id,
                     requestKey,
-                    drawIndex: i,
+                    drawIndex: drawIndex++,
                     quantity: 1,
-                    cost: perDrawCost,
+                    cost: drawCost,
                 },
                 include: { prize: { include: { faunaEntry: true } } },
             });
@@ -162,16 +171,24 @@ export async function spinGacha(
                     type: CollectionTransactionType.WON,
                 },
             });
-            draws.push({
-                ...draw,
-                isDuplicate: Boolean(existingCollection?.quantity),
-            });
-            const index = available.findIndex((item) => item.id === prize.id);
-            available[index] = {
-                ...available[index],
-                stock: available[index].stock - 1,
-            };
+            draws.push({ ...draw, isDuplicate: Boolean(owned?.quantity) });
+        };
+        for (let i = 0; i < count; i++) {
+            const prize = drawTicket(tickets);
+            prize.stock -= 1;
+            await award(prize, perDrawCost);
+            if (ticketsLeft() === 0) {
+                // Whoever takes the final ticket also wins the last-one prize.
+                if (lastOne) await award(lastOne, 0);
+                refill();
+            }
         }
+        // Absolute writes are safe: the rows are locked until commit.
+        for (const prize of tickets)
+            await tx.gachaPrize.update({
+                where: { id: prize.id },
+                data: { stock: prize.stock },
+            });
         const wallet = await tx.wallet.update({
             where: { userId },
             data: { coins: { decrement: cost } },
@@ -182,7 +199,7 @@ export async function spinGacha(
                 type: CoinTransactionType.GACHA_SPIN,
                 referenceId: requestKey,
                 amount: -cost,
-                description: `${count}x EcoKuji spin`,
+                description: `${count}x EcoKuji ${banner.title}`,
             },
         });
         return { duplicate: false, draws, coins: wallet.coins };

@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
     cacheComponents: false,
     partialPrefetching: false,
     reactCompiler: true,
+    // The journal became the quiz section; keep old links working.
+    async redirects() {
+        return [
+            { source: "/journal", destination: "/kuis", permanent: true },
+            { source: "/journal/:slug", destination: "/kuis/:slug", permanent: true },
+        ];
+    },
     turbopack: {
         rules: {
             "*.css": {

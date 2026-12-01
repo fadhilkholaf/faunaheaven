@@ -1,26 +1,110 @@
 "use client";
 
-import { effectivePrizeWeight } from "../lib/reward-rules";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
+import { Info } from "lucide-react";
+import { ticketChance } from "../lib/reward-rules";
+import { RarityBadge, raritiesDescending, rarityNames } from "./rarity-badge";
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+} from "./ui/dialog";
 
-type Prize = { stock: number; weight: number; rarity: string; faunaEntry: { name: string; imageUrl: string } };
+type Prize = {
+    id: string;
+    stock: number;
+    initialStock: number;
+    isLastOne: boolean;
+    rarity: string;
+    faunaEntry: { name: string; imageUrl: string };
+};
 
-const rarityOrder = ["LEGENDARY", "EPIC", "RARE", "COMMON"];
-const rarityLabels: Record<string, string> = { LEGENDARY: "Legendaris", EPIC: "Epik", RARE: "Langka", COMMON: "Umum" };
+const percent = (value: number) => `${(value * 100).toFixed(1)}%`;
 
-export function GachaChanceDialog({ title, imageUrl, prizes }: { title: string; imageUrl: string; prizes: Prize[] }) {
-    const available = prizes.filter((prize) => prize.stock > 0);
-    const weighted = available.map((prize) => ({ ...prize, effectiveWeight: effectivePrizeWeight(prize) }));
-    const totalWeight = weighted.reduce((sum, prize) => sum + prize.effectiveWeight, 0);
-    const percent = (value: number) => totalWeight ? `${((value / totalWeight) * 100).toFixed(1)}%` : "0%";
-    const rarityChances = rarityOrder.map((rarity) => ({ rarity, chance: percent(weighted.filter((prize) => prize.rarity === rarity).reduce((sum, prize) => sum + prize.effectiveWeight, 0)) })).filter((item) => item.chance !== "0%" );
-
-    return <Dialog>
-        <DialogTrigger className="block w-full cursor-pointer text-left"><img src={imageUrl} alt={title} className="aspect-[16/9] w-full object-cover transition duration-300 hover:brightness-90" /><span className="sr-only">Lihat peluang {title}</span></DialogTrigger>
-        <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-[28px] bg-paper sm:w-[min(90vw,48rem)] sm:max-w-3xl">
-            <DialogHeader><p className="text-xs font-bold uppercase tracking-wider text-coral">Peluang EcoKuji</p><DialogTitle className="font-serif text-3xl text-ink">{title}</DialogTitle><DialogDescription className="text-ink-muted">Peluang dihitung dari bobot hadiah dan hanya mencakup koleksi yang stoknya masih tersedia.</DialogDescription></DialogHeader>
-            <div className="mt-5 grid gap-3 sm:grid-cols-4">{rarityChances.map((item) => <div key={item.rarity} className="rounded-2xl bg-mint p-4"><p className="text-xs font-bold uppercase text-ink-muted">{rarityLabels[item.rarity]}</p><p className="mt-2 text-2xl font-bold text-forest-fg">{item.chance}</p></div>)}</div>
-            <div className="mt-7"><h3 className="font-bold text-ink">Koleksi yang tersedia</h3><div className="mt-3 grid max-h-72 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">{weighted.map((prize) => <div key={prize.faunaEntry.name} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-2"><img src={prize.faunaEntry.imageUrl} alt="" className="size-12 rounded-lg object-cover" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-ink">{prize.faunaEntry.name}</p><p className="text-xs text-ink-muted">{rarityLabels[prize.rarity] ?? prize.rarity.toLowerCase()} · {percent(prize.effectiveWeight)}</p></div><span className="text-[10px] font-semibold text-ink-muted">Stok {prize.stock}</span></div>)}</div></div>
-        </DialogContent>
-    </Dialog>;
+export function GachaChanceDialog({
+    title,
+    prizes,
+}: {
+    title: string;
+    prizes: Prize[];
+}) {
+    const tickets = prizes.filter((prize) => !prize.isLastOne);
+    const lastOne = prizes.find((prize) => prize.isLastOne);
+    const ticketsLeft = tickets.reduce((sum, prize) => sum + prize.stock, 0);
+    const totalTickets = tickets.reduce((sum, prize) => sum + prize.initialStock, 0);
+    const sorted = [...tickets].sort(
+        (a, b) =>
+            raritiesDescending.indexOf(a.rarity as never) -
+            raritiesDescending.indexOf(b.rarity as never),
+    );
+    return (
+        <Dialog>
+            <DialogTrigger className="inline-flex items-center gap-1.5 rounded-full bg-surface/90 px-3 py-1.5 text-xs font-bold text-forest-fg shadow-sm backdrop-blur hover:bg-surface">
+                <Info size={14} /> Rincian peluang
+            </DialogTrigger>
+            <DialogContent className="max-h-[90vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-[28px] bg-paper sm:w-[min(90vw,42rem)] sm:max-w-2xl">
+                <DialogHeader>
+                    <p className="text-xs font-bold tracking-wider text-coral uppercase">
+                        Rincian tiket & peluang
+                    </p>
+                    <DialogTitle className="font-serif text-3xl text-ink">
+                        Box {title}
+                    </DialogTitle>
+                    <DialogDescription className="text-ink-muted">
+                        Semua tiket yang tersisa punya peluang sama. Peluang =
+                        sisa tiket hadiah ÷ seluruh tiket tersisa ({ticketsLeft}/
+                        {totalTickets}).
+                    </DialogDescription>
+                </DialogHeader>
+                <ul className="mt-5 space-y-2">
+                    {sorted.map((prize) => (
+                        <li
+                            key={prize.id}
+                            className={`flex items-center gap-3 rounded-xl border border-line bg-surface p-2 ${prize.stock ? "" : "opacity-50"}`}
+                        >
+                            <img
+                                src={prize.faunaEntry.imageUrl}
+                                alt=""
+                                className="size-11 rounded-lg object-cover"
+                            />
+                            <div className="min-w-0 flex-1">
+                                <p className="truncate text-sm font-bold text-ink">
+                                    {prize.faunaEntry.name}
+                                </p>
+                                <p className="text-xs text-ink-muted">
+                                    {rarityNames[prize.rarity]} · {prize.stock}/
+                                    {prize.initialStock} tiket
+                                </p>
+                            </div>
+                            <RarityBadge rarity={prize.rarity} />
+                            <span className="w-14 text-right text-sm font-bold text-forest-fg">
+                                {percent(ticketChance(prize, ticketsLeft))}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+                {lastOne && (
+                    <div className="mt-4 flex items-center gap-3 rounded-xl border border-gold-line bg-gold-soft p-3">
+                        <img
+                            src={lastOne.faunaEntry.imageUrl}
+                            alt=""
+                            className="size-11 rounded-lg object-cover"
+                        />
+                        <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-bold text-ink">
+                                Last One: {lastOne.faunaEntry.name}
+                            </p>
+                            <p className="text-xs text-gold-fg">
+                                Hadiah untuk penarik tiket terakhir. Setelah itu
+                                box terisi ulang.
+                            </p>
+                        </div>
+                        <RarityBadge rarity="MUR" />
+                    </div>
+                )}
+            </DialogContent>
+        </Dialog>
+    );
 }

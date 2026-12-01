@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
         if (error instanceof Error && error.message === "JOURNAL_NOT_FOUND")
             return errorResponse(
                 "JOURNAL_NOT_FOUND",
-                "Kuis jurnal tidak ditemukan.",
+                "Kuis tidak ditemukan.",
                 404,
             );
         return handleRouteError(error);

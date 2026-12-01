@@ -2,7 +2,8 @@
 // so everything in this file is safe to import from client components and is
 // covered by unit tests.
 
-type Rarity = "COMMON" | "RARE" | "EPIC" | "LEGENDARY";
+export const RARITIES = ["N", "R", "SR", "SSR", "UR", "MUR"] as const;
+export type Rarity = (typeof RARITIES)[number];
 
 export const DAILY_REWARD_COINS = 25;
 
@@ -11,11 +12,6 @@ export function quizReward(score: number, total: number) {
     if (score === total) return 50;
     if (score >= Math.ceil(total / 2)) return 25;
     return 10;
-}
-
-/** Commons are boosted 5x so banners feel generous; the chance dialog uses the same rule. */
-export function effectivePrizeWeight(prize: { weight: number; rarity: string }) {
-    return Math.max(0, prize.weight) * (prize.rarity === "COMMON" ? 5 : 1);
 }
 
 /**
@@ -36,11 +32,37 @@ export function pickWeighted<T extends { weight: number }>(
     return items[items.length - 1];
 }
 
+/**
+ * EcoKuji is a fixed ticket box: every remaining ticket is equally likely, so
+ * a prize's chance is its remaining stock over all remaining tickets. The
+ * last-one prize is never drawn directly.
+ */
+export function drawTicket<T extends { stock: number; isLastOne: boolean }>(
+    prizes: T[],
+    random: () => number = Math.random,
+): T {
+    const pool = prizes
+        .filter((prize) => !prize.isLastOne && prize.stock > 0)
+        .map((prize) => ({ prize, weight: prize.stock }));
+    return pickWeighted(pool, random).prize;
+}
+
+/** Chance (0–1) of drawing each prize on the next ticket. */
+export function ticketChance(
+    prize: { stock: number; isLastOne: boolean },
+    ticketsLeft: number,
+) {
+    if (prize.isLastOne || ticketsLeft <= 0) return 0;
+    return prize.stock / ticketsLeft;
+}
+
 const conversionCoins: Record<Rarity, number> = {
-    COMMON: 10,
-    RARE: 25,
-    EPIC: 60,
-    LEGENDARY: 150,
+    N: 5,
+    R: 8,
+    SR: 12,
+    SSR: 18,
+    UR: 25,
+    MUR: 40,
 };
 
 export function duplicateConversionCoins(rarity: Rarity) {

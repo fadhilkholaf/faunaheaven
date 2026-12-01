@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { RarityBadge } from "./rarity-badge";
 type Draw = {
     id: string;
     isDuplicate?: boolean;
     prize: {
+        isLastOne: boolean;
         faunaEntry: {
             id: string;
             name: string;
@@ -44,9 +46,12 @@ export function GachaControls({
         });
         const body = await response.json();
         if (response.ok) {
-            setDraws(body.data.draws);
+            const won: Draw[] = body.data.draws;
+            setDraws(won);
             setMessage(
-                `${body.data.draws.length} kartu ditemukan!`,
+                won.some((draw) => draw.prize.isLastOne)
+                    ? "Tiket terakhir! Kamu memenangkan Last One!"
+                    : `${won.length} kartu ditemukan!`,
             );
             router.refresh();
         } else {
@@ -68,7 +73,7 @@ export function GachaControls({
             });
             const body = await response.json();
             if (!response.ok) {
-                setMessage(body.error?.message ?? "Could not convert duplicate.");
+                setMessage(body.error?.message ?? "Kartu duplikat gagal ditukar.");
                 setConverting(null);
                 return;
             }
@@ -81,20 +86,20 @@ export function GachaControls({
     }
     return (
         <div>
-            <div className="flex gap-2">
+            <div className="flex gap-3">
                 <button
                     disabled={busy}
                     onClick={() => spin(1)}
-                    className="rounded-full bg-forest px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+                    className="flex-1 rounded-full bg-forest px-6 py-3 text-sm font-bold text-white disabled:opacity-50 sm:flex-none"
                 >
-                    Tarik 1 · {spinCost}
+                    Tarik 1x · {spinCost} koin
                 </button>
                 <button
                     disabled={busy}
                     onClick={() => spin(10)}
-                    className="rounded-full bg-coral px-4 py-2 text-xs font-bold text-white disabled:opacity-50"
+                    className="flex-1 rounded-full bg-coral px-6 py-3 text-sm font-bold text-white disabled:opacity-50 sm:flex-none"
                 >
-                    Tarik 10 · {tenSpinCost}
+                    Tarik 10x · {tenSpinCost} koin
                 </button>
             </div>
             {message && !showResults && (
@@ -145,12 +150,12 @@ export function GachaControls({
                                     {message}
                                 </h3>
                                 <div
-                                    className={`mt-7 grid gap-3 ${draws.length > 1 ? "grid-cols-2 sm:grid-cols-5" : "mx-auto max-w-xs grid-cols-1"}`}
+                                    className={`mt-7 grid gap-3 ${draws.length > 2 ? "grid-cols-2 sm:grid-cols-5" : draws.length === 2 ? "mx-auto max-w-md grid-cols-2" : "mx-auto max-w-xs grid-cols-1"}`}
                                 >
                                     {draws.map((draw, index) => (
                                         <div
                                             key={draw.id}
-                                            className={`ecokuji-card-in rounded-2xl bg-surface p-2 text-center shadow-sm ${draw.isDuplicate ? "ring-2 ring-coral" : ""}`}
+                                            className={`ecokuji-card-in rounded-2xl bg-surface p-2 text-center shadow-sm ${draw.prize.isLastOne ? "ring-2 ring-gold-line" : draw.isDuplicate ? "ring-2 ring-coral" : ""}`}
                                             style={{
                                                 animationDelay: `${index * 70}ms`,
                                             }}
@@ -171,9 +176,15 @@ export function GachaControls({
                                             <p className="mt-2 truncate text-xs font-bold text-ink">
                                                 {draw.prize.faunaEntry.name}
                                             </p>
-                                            <p className="text-[10px] font-bold text-coral uppercase">
-                                                {draw.prize.faunaEntry.rarity.toLowerCase()}
-                                            </p>
+                                            <RarityBadge
+                                                rarity={draw.prize.faunaEntry.rarity}
+                                                className="mt-1"
+                                            />
+                                            {draw.prize.isLastOne && (
+                                                <p className="mt-1 text-[10px] font-bold tracking-wide text-gold-fg uppercase">
+                                                    Last One!
+                                                </p>
+                                            )}
                                             {draw.isDuplicate && (
                                                 <p className="mt-2 text-[10px] font-bold tracking-wide text-coral uppercase">Duplikat</p>
                                             )}

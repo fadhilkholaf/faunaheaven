@@ -6,6 +6,7 @@ import { getCurrentUser } from "../../lib/server-auth";
 import { ConvertDuplicate } from "../../components/convert-duplicate";
 import { SiteNav } from "../../components/site-nav";
 import { FaunaDetailDialog } from "../../components/fauna-detail-dialog";
+import { RarityBadge } from "../../components/rarity-badge";
 
 export const metadata: Metadata = {
     title: "FaunaDex",
@@ -71,9 +72,7 @@ export default async function FaunaDexPage() {
                                         <h2 className="font-bold text-ink">
                                             {entry.name}
                                         </h2>
-                                        <span className="text-[10px] font-bold text-coral uppercase">
-                                            {entry.rarity.toLowerCase()}
-                                        </span>
+                                        <RarityBadge rarity={entry.rarity} />
                                     </div>
                                     <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-ink-muted" title={entry.description}>
                                         {entry.description}

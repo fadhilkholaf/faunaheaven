@@ -47,10 +47,10 @@ export function QuizCard({
     return (
         <section className="mt-12 rounded-[28px] bg-mint p-7 sm:p-9">
             <p className="text-xs font-bold tracking-[0.16em] text-forest-fg uppercase">
-                Uji catatan lapanganmu
+                Uji pemahamanmu
             </p>
             <h2 className="mt-3 font-serif text-3xl text-ink">
-                Kuis singkat
+                Jawab {questions.length} soal
             </h2>
             {result ? (
                 <div className="mt-7 space-y-4">
